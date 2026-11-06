@@ -1,137 +1,185 @@
-import { Metadata } from "next";
+"use client";
+
+import { useState } from "react";
+import Image from "next/image";
 import { weddingConfig } from "@/config/wedding";
-import { EventHero } from "@/components/hero/EventHero";
+import { RoyalLockGate } from "@/components/hero/RoyalLockGate";
+import {
+  BismillahArabic,
+  RoyalOrnamentDivider,
+  HangingLanternSVG,
+  WalimaClocheIcon,
+  MosqueSkylineSVG,
+} from "@/components/decorations/RoyalCardElements";
 import { WeddingCountdown } from "@/components/countdown/WeddingCountdown";
-import { CoupleShowcase } from "@/components/wedding/CoupleShowcase";
 import { VenueSection } from "@/components/venue/VenueSection";
 import { RSVPSection } from "@/components/rsvp/RSVPSection";
-import { FinalClosingSection } from "@/components/wedding/FinalClosingSection";
-import { JaliDivider, CornerFiligree } from "@/components/decorations/MughalOrnaments";
-import { Calendar, Clock, MapPin } from "lucide-react";
-
-export const metadata: Metadata = {
-  title: "The Walima — Ayesha Khan & Muhammad Ahmed | Royal Wedding Reception",
-  description: "Cordially inviting you to the Walima reception of Ayesha Khan & Muhammad Ahmed on Sunday, 13 December 2026 at Pearl Continental Hotel Lahore.",
-};
+import { FloatingPetals } from "@/components/decorations/MughalOrnaments";
+import { useDiagonalTransition } from "@/components/transitions/DiagonalSplitTransition";
+import { ArrowRight } from "lucide-react";
 
 export default function WalimaPage() {
+  const [isUnlocked, setIsUnlocked] = useState(false);
   const event = weddingConfig.events.walima;
+  const { bride, groom, venueTitle, awaitingPresenceText } = weddingConfig;
+  const { navigateWithDiagonalSplit } = useDiagonalTransition();
+
+  const handleSwitchToBarat = (e: React.MouseEvent) => {
+    e.preventDefault();
+    navigateWithDiagonalSplit("/barat");
+  };
 
   return (
-    <div className="w-full min-h-screen bg-[#FAF5EB] text-[#1d1c16] flex flex-col font-sans">
-      {/* SECTION 1: FULL-SCREEN WALIMA HERO (EMERALD & CHAMPAGNE) */}
-      <EventHero eventKey="walima" event={event} />
+    <div className="relative w-full min-h-screen bg-[#02100c] text-[#FFF8EB] flex flex-col font-sans overflow-x-hidden">
+      {/* 1. ROYAL UNLOCKING GATE EFFECT SPECIFIC TO WALIMA */}
+      <RoyalLockGate
+        isUnlocked={isUnlocked}
+        onUnlock={() => setIsUnlocked(true)}
+        eventTheme="emerald"
+        title="Walima Reception — Private Invitation"
+      />
 
-      {/* SECTION 2: INVITATION MESSAGE */}
-      <section className="w-full py-16 px-4 sm:px-6 md:px-8 max-w-4xl mx-auto text-center">
-        <span className="text-[11px] font-sans font-semibold uppercase tracking-[0.25em] text-[#123D32] block mb-2">
-          An Auspicious Gathering
-        </span>
-        <h2 className="font-serif text-3xl sm:text-5xl text-[#123D32] tracking-wide mb-4">
-          AN EVENING OF LOVE &amp; CELEBRATION
-        </h2>
-        <JaliDivider color="#123D32" />
-        <p className="font-cormorant italic text-xl sm:text-2xl text-[#745B1C] max-w-2xl mx-auto leading-relaxed mt-4">
-          &ldquo;With hearts full of gratitude and happiness, we invite you to join us in celebrating this beautiful occasion and sharing your blessings with us.&rdquo;
-        </p>
-        <p className="text-xs uppercase font-sans tracking-[0.2em] text-[#717975] mt-4">
-          Muhammad Ahmed &amp; Family
-        </p>
-      </section>
+      {/* BACKGROUND MUGHAL PALACE ARCHWAY IN EMERALD & GOLD */}
+      <div className="fixed inset-0 pointer-events-none z-0">
+        <Image
+          src="/images/backgrounds/walima-arch-backdrop.jpg"
+          alt="Walima Royal Archway"
+          fill
+          priority
+          className="object-cover object-top"
+        />
+        <div className="absolute inset-0 bg-[#02100c]/85" />
+      </div>
 
-      {/* SECTION 3: WEDDING DETAILS CARDS */}
-      <section id="details" className="w-full py-12 px-4 sm:px-6 md:px-8 max-w-5xl mx-auto">
-        <div className="text-center mb-10">
-          <span className="text-[11px] font-sans font-semibold uppercase tracking-[0.25em] text-[#B89555] block mb-2">
-            The Reception Schedule
-          </span>
-          <h2 className="font-serif text-3xl sm:text-4xl text-[#123D32] tracking-wide">
-            Walima Details &amp; Itinerary
-          </h2>
-        </div>
+      <FloatingPetals count={10} />
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {/* Card 1: The Couple */}
-          <div className="relative bg-white rounded-2xl p-6 border border-[#123D32]/30 shadow-lg text-center">
-            <CornerFiligree position="top-left" color="#123D32" size={24} />
-            <CornerFiligree position="top-right" color="#123D32" size={24} />
-            <span className="text-[10px] font-sans font-semibold uppercase tracking-widest text-[#123D32] block mb-2">
-              The Couple
-            </span>
-            <h3 className="font-serif text-2xl font-bold text-[#123D32] mb-1">
-              Ayesha &amp; Muhammad
-            </h3>
-            <p className="text-xs text-[#717975] font-sans">
-              Bride: {weddingConfig.bride.fullName}
+      <main className="relative z-10 w-full min-h-screen flex flex-col items-center pt-20 sm:pt-24 pb-16 px-3 sm:px-6 md:px-8">
+        {/* CARD HERO SECTION MATCHING REFERENCE DESIGN IN ROYAL EMERALD THEME */}
+        <div className="relative w-full max-w-4xl mx-auto rounded-2xl sm:rounded-3xl border-2 border-[#D6B56D]/80 bg-[#041a13] text-[#FFF8EB] p-5 sm:p-10 md:p-14 overflow-hidden">
+          {/* Corner Flourishes */}
+          <div className="absolute top-3 left-3 w-8 sm:w-12 h-8 sm:h-12 border-t-2 border-l-2 border-[#D6B56D]/80 rounded-tl-xl pointer-events-none" />
+          <div className="absolute top-3 right-3 w-8 sm:w-12 h-8 sm:h-12 border-t-2 border-r-2 border-[#D6B56D]/80 rounded-tr-xl pointer-events-none" />
+          <div className="absolute bottom-3 left-3 w-8 sm:w-12 h-8 sm:h-12 border-b-2 border-l-2 border-[#D6B56D]/80 rounded-bl-xl pointer-events-none" />
+          <div className="absolute bottom-3 right-3 w-8 sm:w-12 h-8 sm:h-12 border-b-2 border-r-2 border-[#D6B56D]/80 rounded-br-xl pointer-events-none" />
+
+          {/* Hanging Lanterns */}
+          <div className="absolute top-0 left-3 sm:left-6 pointer-events-none opacity-90 z-10">
+            <HangingLanternSVG className="w-8 sm:w-10 h-20 sm:h-28" />
+          </div>
+          <div className="absolute top-0 right-3 sm:right-6 pointer-events-none opacity-90 z-10">
+            <HangingLanternSVG className="w-8 sm:w-10 h-20 sm:h-28" />
+          </div>
+
+          {/* BISMILLAH */}
+          <div className="text-center pt-2 sm:pt-4 mb-3 sm:mb-5">
+            <BismillahArabic className="text-[#D6B56D]" />
+            <RoyalOrnamentDivider className="my-3 text-[#D6B56D]" />
+          </div>
+
+          {/* PARENTS & INVITATION CALL */}
+          <div className="text-center space-y-1 sm:space-y-2 mb-6 sm:mb-8">
+            <p className="font-sans text-[11px] sm:text-xs uppercase tracking-[0.25em] text-[#e0cfab] font-medium">
+              Together with their families
             </p>
-            <p className="text-xs text-[#717975] font-sans">
-              Groom: {weddingConfig.groom.fullName}
+
+            <div className="py-2 sm:py-4">
+              <h1 className="font-serif text-3xl sm:text-5xl md:text-6xl text-[#ffe4a0] tracking-wide font-normal italic">
+                {groom.fullName}{" "}
+                <span className="font-serif not-italic text-2xl sm:text-4xl text-[#D6B56D] mx-2">
+                  &amp;
+                </span>{" "}
+                {bride.fullName}
+              </h1>
+            </div>
+
+            <p className="font-serif text-sm sm:text-lg text-[#e8d7b5] italic tracking-wide">
+              Cordially invite you to celebrate the royal walima reception
             </p>
           </div>
 
-          {/* Card 2: Date & Time */}
-          <div className="relative bg-white rounded-2xl p-6 border border-[#123D32]/30 shadow-lg text-center">
-            <CornerFiligree position="top-left" color="#123D32" size={24} />
-            <CornerFiligree position="top-right" color="#123D32" size={24} />
-            <div className="flex justify-center gap-2 text-[#123D32] mb-2">
-              <Calendar className="w-5 h-5" />
-              <Clock className="w-5 h-5" />
+          {/* DEDICATED WALIMA CEREMONY HIGHLIGHT BOX */}
+          <div className="max-w-md mx-auto my-6 sm:my-8 rounded-2xl p-6 sm:p-8 border-2 border-[#D6B56D] bg-[#092b21] text-center relative overflow-hidden">
+            <div className="flex items-center justify-center gap-3 mb-2">
+              <WalimaClocheIcon className="w-10 h-10 sm:w-12 sm:h-12 text-[#D6B56D]" />
+              <h2 className="font-serif text-3xl sm:text-4xl text-[#ffe39f] font-normal italic tracking-wide">
+                The Walima
+              </h2>
             </div>
-            <span className="text-[10px] font-sans font-semibold uppercase tracking-widest text-[#123D32] block mb-1">
-              Auspicious Date
-            </span>
-            <h3 className="font-serif text-xl font-bold text-[#123D32]">
+            <p className="font-serif text-sm sm:text-base text-[#e8d7b5] tracking-wide mt-2">
               {event.dateDisplay}
-            </h3>
-            <p className="text-sm font-semibold text-[#745B1C] mt-1 font-sans">
+            </p>
+            <p className="font-serif text-sm sm:text-base text-[#D6B56D] tracking-wider mt-1 font-semibold">
               {event.timeDisplay}
             </p>
-            <p className="text-[11px] text-[#717975] mt-1 font-sans">{event.hijriDate}</p>
+            <div className="mt-3 px-4 py-1.5 rounded-full bg-[#D6B56D]/15 border border-[#D6B56D]/40 text-xs text-[#FFF8EB] inline-block font-sans">
+              Dress Code: {event.dressCode}
+            </div>
           </div>
 
-          {/* Card 3: Venue */}
-          <div className="relative bg-white rounded-2xl p-6 border border-[#123D32]/30 shadow-lg text-center">
-            <CornerFiligree position="top-left" color="#123D32" size={24} />
-            <CornerFiligree position="top-right" color="#123D32" size={24} />
-            <div className="flex justify-center text-[#123D32] mb-2">
-              <MapPin className="w-5 h-5" />
+          {/* VENUE & FOOTER OF CARD */}
+          <div className="text-center pt-2 sm:pt-4 space-y-2">
+            <p className="font-serif text-sm sm:text-base text-[#e8d7b5] italic">
+              Your presence will <span className="underline decoration-[#D6B56D] decoration-1 underline-offset-4">make our happiness complete</span>
+            </p>
+
+            <div className="flex items-center justify-center gap-3 pt-2">
+              <div className="w-8 sm:w-14 h-px bg-[#D6B56D]/60" />
+              <h3 className="font-serif text-xl sm:text-2xl text-[#ffe39f] italic">
+                {venueTitle}
+              </h3>
+              <div className="w-8 sm:w-14 h-px bg-[#D6B56D]/60" />
             </div>
-            <span className="text-[10px] font-sans font-semibold uppercase tracking-widest text-[#123D32] block mb-1">
-              Grand Venue
-            </span>
-            <h3 className="font-serif text-xl font-bold text-[#123D32]">
-              {event.venue}
-            </h3>
-            <p className="text-xs font-semibold text-[#123D32] mt-1 font-sans">
-              {event.hall}
+
+            <p className="font-sans text-sm sm:text-base text-[#FFF8EB] font-medium tracking-wide">
+              {event.venue} — {event.hall}
             </p>
-            <p className="text-[11px] text-[#717975] mt-1 font-sans">
-              {event.address}, {event.city}
+            <p className="font-sans text-xs sm:text-sm text-[#D6B56D]/80">
+              {event.address}, {event.city}, Pakistan
             </p>
+
+            <RoyalOrnamentDivider className="my-3 text-[#D6B56D]" />
+
+            <p className="font-serif text-base sm:text-xl text-[#ffe39f] italic tracking-wider">
+              {awaitingPresenceText}
+            </p>
+          </div>
+
+          <div className="mt-6 pt-2">
+            <MosqueSkylineSVG className="text-[#D6B56D]/40" />
           </div>
         </div>
-      </section>
 
-      {/* SECTION 4: REAL-TIME COUNTDOWN */}
-      <section className="w-full px-4 sm:px-6 md:px-8">
-        <WeddingCountdown
-          targetDate={event.date}
-          title="COUNTDOWN TO THE WALIMA RECEPTION"
-          themeColor="#123D32"
-        />
-      </section>
+        {/* COUNTDOWN TO WALIMA */}
+        <div className="w-full max-w-4xl my-8">
+          <WeddingCountdown
+            targetDate={event.date}
+            title="COUNTDOWN TO THE WALIMA RECEPTION"
+            themeColor="#D6B56D"
+          />
+        </div>
 
-      {/* SECTION 5: 2D VECTOR BRIDAL & GROOM SHOWCASE */}
-      <CoupleShowcase eventKey="walima" />
+        {/* VENUE & LOCATION MAP SECTION */}
+        <div className="w-full max-w-4xl my-6">
+          <VenueSection eventKey="walima" event={event} />
+        </div>
 
-      {/* SECTION 6: VENUE & GOOGLE MAPS */}
-      <VenueSection eventKey="walima" event={event} />
+        {/* RSVP FORM */}
+        <div className="w-full max-w-4xl my-6">
+          <RSVPSection eventKey="walima" eventTitle="The Walima Reception" />
+        </div>
 
-      {/* SECTION 7: RSVP FORM */}
-      <RSVPSection eventKey="walima" eventTitle="The Walima" />
-
-      {/* SECTION 8: FINAL WALIMA INVITATION & TRANSITION TO BARAT */}
-      <FinalClosingSection currentEvent="walima" />
+        {/* SEAMLESS DIAGONAL SPLIT TRANSITION TO BARAT PAGE */}
+        <div className="w-full max-w-4xl my-8 text-center">
+          <button
+            onClick={handleSwitchToBarat}
+            type="button"
+            className="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-[#3e0a15] border-2 border-[#D6B56D] text-sm font-sans font-semibold uppercase tracking-widest text-[#ffe39f] hover:bg-[#520f1e] transition-colors cursor-pointer group"
+          >
+            <span>Back to Barat Invitation Page</span>
+            <ArrowRight className="w-4 h-4 text-[#D6B56D] group-hover:translate-x-1.5 transition-transform" />
+          </button>
+        </div>
+      </main>
     </div>
   );
 }

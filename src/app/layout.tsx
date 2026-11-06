@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Playfair_Display, Cormorant_Garamond, Poppins } from "next/font/google";
 import { GlobalNavbar } from "@/components/navigation/GlobalNavbar";
+import { PageTransitionProvider } from "@/components/transitions/DiagonalSplitTransition";
 import "./globals.css";
 
 const playfair = Playfair_Display({
@@ -32,7 +33,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Ayesha & Muhammad — Imperial Pakistani Wedding Suite",
     description: "Join us in celebrating the Barat & Walima of Ayesha Khan & Muhammad Ahmed in Lahore, Pakistan.",
-    images: ["/images/couple/couple-barat.jpg"],
+    images: ["/favicon.ico"],
   },
 };
 
@@ -47,8 +48,10 @@ export default function RootLayout({
       className={`${playfair.variable} ${cormorant.variable} ${poppins.variable} scroll-smooth antialiased`}
     >
       <body className="min-h-screen flex flex-col font-sans selection:bg-[#D6B56D]/30 selection:text-[#123D32]">
-        <GlobalNavbar />
-        <main className="flex-1 w-full">{children}</main>
+        <PageTransitionProvider>
+          <GlobalNavbar />
+          <main className="flex-1 w-full">{children}</main>
+        </PageTransitionProvider>
       </body>
     </html>
   );

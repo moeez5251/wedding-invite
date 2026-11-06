@@ -1,172 +1,212 @@
 "use client";
 
-import React, { createContext, useContext, useState, useRef, ReactNode } from "react";
+import React, {
+  createContext,
+  useContext,
+  useCallback,
+  useRef,
+  ReactNode,
+} from "react";
 import { useRouter } from "next/navigation";
-import html2canvas from "html2canvas";
 
 interface TransitionContextType {
-  navigateWithDiagonalSplit: (targetUrl: string) => Promise<void>;
+  navigateWithDiagonalSplit: (targetUrl: string) => void;
   isTransitioning: boolean;
 }
 
 const TransitionContext = createContext<TransitionContextType>({
-  navigateWithDiagonalSplit: async () => {},
+  navigateWithDiagonalSplit: () => {},
   isTransitioning: false,
 });
 
 export const useDiagonalTransition = () => useContext(TransitionContext);
 
+/**
+ * Imperative DOM-driven diagonal split transition.
+ *
+ * Why imperative?  React's state batching + Next.js router.push() unmounting
+ * the page means setState-driven overlays either never paint or get torn down
+ * mid-animation.  By creating real DOM nodes, animating them with
+ * requestAnimationFrame, and cleaning up with transitionend / setTimeout,
+ * the overlay is decoupled from React's render cycle entirely.
+ */
 export function PageTransitionProvider({ children }: { children: ReactNode }) {
   const router = useRouter();
-  const [isTransitioning, setIsTransitioning] = useState(false);
-  const [splitStage, setSplitStage] = useState<"idle" | "drawing-line" | "splitting" | "revealing" | "done">("idle");
-  const [activeTheme, setActiveTheme] = useState<"crimson" | "emerald">("crimson");
-  const isNavigatingRef = useRef(false);
+  const isTransitioningRef = useRef(false);
 
-  const navigateWithDiagonalSplit = async (targetUrl: string) => {
-    if (isNavigatingRef.current) return;
-    isNavigatingRef.current = true;
+  const navigateWithDiagonalSplit = useCallback(
+    (targetUrl: string) => {
+      if (isTransitioningRef.current) return;
+      isTransitioningRef.current = true;
 
-    // Detect theme of current screen
-    const isEmerald = window.location.pathname.includes("walima");
-    setActiveTheme(isEmerald ? "emerald" : "crimson");
+      // ---- Detect current theme ----
+      const isEmerald = window.location.pathname.includes("walima");
 
-    setIsTransitioning(true);
-    setSplitStage("drawing-line");
+      // ---- Palette ----
+      const bgFrom = isEmerald ? "#022019" : "#1a0408";
+      const bgVia = isEmerald ? "#093529" : "#2d070f";
+      const bgTo = isEmerald ? "#041a14" : "#140206";
+      const gold = "#D6B56D";
 
-    // Stage 1: Draw gold cutting line (250ms)
-    setTimeout(() => {
-      // Stage 2: Trigger Next.js route navigation & begin separation
-      router.push(targetUrl);
-      setSplitStage("splitting");
+      // ---- Create root overlay (fixed, full-viewport, above everything) ----
+      const overlay = document.createElement("div");
+      Object.assign(overlay.style, {
+        position: "fixed",
+        inset: "0",
+        zIndex: "99999",
+        pointerEvents: "none",
+        overflow: "hidden",
+        userSelect: "none",
+      });
 
-      // Stage 3 & 4: Separation in flight & reveal destination
+      // ---- Helper: create a diagonal half ----
+      const makeHalf = (
+        clipPath: string,
+        bgGradientDir: string,
+      ): HTMLDivElement => {
+        const el = document.createElement("div");
+        Object.assign(el.style, {
+          position: "absolute",
+          inset: "0",
+          width: "100%",
+          height: "100%",
+          clipPath,
+          willChange: "transform, opacity",
+          transform: "translate3d(0,0,0)",
+          opacity: "1",
+          background: `linear-gradient(${bgGradientDir}, ${bgFrom}, ${bgVia}, ${bgTo})`,
+        });
+
+        // Gold dot pattern overlay
+        const pattern = document.createElement("div");
+        Object.assign(pattern.style, {
+          position: "absolute",
+          inset: "0",
+          opacity: "0.15",
+          backgroundImage: `radial-gradient(circle, ${gold} 1px, transparent 1px)`,
+          backgroundSize: "22px 22px",
+        });
+        el.appendChild(pattern);
+
+        // Gold edge border line
+        const edge = document.createElement("div");
+        Object.assign(edge.style, {
+          position: "absolute",
+          inset: "0",
+          borderBottom: `2px solid ${gold}`,
+          clipPath,
+          pointerEvents: "none",
+        });
+        el.appendChild(edge);
+
+        return el;
+      };
+
+      const halfA = makeHalf(
+        "polygon(0 0, 100% 0, 0 100%)",
+        "to bottom right",
+      );
+      const halfB = makeHalf(
+        "polygon(100% 0, 100% 100%, 0 100%)",
+        "to top left",
+      );
+
+      // ---- Gold cutting line (SVG) ----
+      const svgNS = "http://www.w3.org/2000/svg";
+      const svgWrap = document.createElement("div");
+      Object.assign(svgWrap.style, {
+        position: "absolute",
+        inset: "0",
+        pointerEvents: "none",
+        opacity: "1",
+        transition: "opacity 0.2s ease",
+      });
+      const svg = document.createElementNS(svgNS, "svg");
+      svg.setAttribute("viewBox", "0 0 100 100");
+      svg.setAttribute("preserveAspectRatio", "none");
+      svg.style.width = "100%";
+      svg.style.height = "100%";
+      const line = document.createElementNS(svgNS, "line");
+      line.setAttribute("x1", "0");
+      line.setAttribute("y1", "100");
+      line.setAttribute("x2", "100");
+      line.setAttribute("y2", "0");
+      line.setAttribute("stroke", gold);
+      line.setAttribute("stroke-width", "1.4");
+      line.setAttribute("stroke-dasharray", "142");
+      line.setAttribute("stroke-dashoffset", "142");
+      line.style.transition = "stroke-dashoffset 0.28s ease-out";
+      svg.appendChild(line);
+      svgWrap.appendChild(svg);
+
+      overlay.appendChild(halfA);
+      overlay.appendChild(halfB);
+      overlay.appendChild(svgWrap);
+      document.body.appendChild(overlay);
+
+      // ---- STAGE 1: Draw gold line (0 → 280ms) ----
+      requestAnimationFrame(() => {
+        line.setAttribute("stroke-dashoffset", "0");
+      });
+
+      // ---- STAGE 2: Navigate + split the halves apart (at 300ms) ----
       setTimeout(() => {
-        setSplitStage("revealing");
+        // Navigate underneath the overlay
+        router.push(targetUrl);
 
-        // Stage 5: Finish & clean up
-        setTimeout(() => {
-          setSplitStage("done");
-          setIsTransitioning(false);
-          isNavigatingRef.current = false;
-        }, 450);
-      }, 700);
-    }, 280);
-  };
+        // Fade out the cutting line
+        svgWrap.style.opacity = "0";
+
+        // Apply CSS transition on both halves
+        const transitionCSS =
+          "transform 0.9s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.9s ease";
+        halfA.style.transition = transitionCSS;
+        halfB.style.transition = transitionCSS;
+
+        // Force browser to commit current styles before animating
+        // eslint-disable-next-line @typescript-eslint/no-unused-expressions
+        halfA.offsetHeight;
+
+        // Move halves into opposite corners
+        halfA.style.transform =
+          "translate3d(-110%, -110%, 0) scale(0.92) rotateZ(-2deg)";
+        halfA.style.opacity = "0";
+
+        halfB.style.transform =
+          "translate3d(110%, 110%, 0) scale(0.92) rotateZ(2deg)";
+        halfB.style.opacity = "0";
+
+        // ---- STAGE 3: Clean up after animation finishes ----
+        const cleanup = () => {
+          if (overlay.parentNode) {
+            overlay.parentNode.removeChild(overlay);
+          }
+          isTransitioningRef.current = false;
+        };
+
+        // Listen for transitionend on one half as primary cleanup trigger
+        halfA.addEventListener("transitionend", function handler(e) {
+          if (e.propertyName === "transform") {
+            halfA.removeEventListener("transitionend", handler);
+            cleanup();
+          }
+        });
+
+        // Safety fallback in case transitionend never fires
+        setTimeout(cleanup, 1600);
+      }, 300);
+    },
+    [router],
+  );
 
   return (
-    <TransitionContext.Provider value={{ navigateWithDiagonalSplit, isTransitioning }}>
+    <TransitionContext.Provider
+      value={{
+        navigateWithDiagonalSplit,
+        isTransitioning: isTransitioningRef.current,
+      }}
+    >
       {children}
-
-      {/* DIAGONAL SPLIT SCREEN TRANSITION OVERLAY */}
-      {isTransitioning && (
-        <div className="fixed inset-0 z-[9999] pointer-events-none overflow-hidden select-none">
-          {/* TOP-LEFT DIAGONAL HALF */}
-          <div
-            className="absolute inset-0 w-full h-full will-change-transform"
-            style={{
-              clipPath: "polygon(0 0, 100% 0, 0 100%)",
-              transition:
-                splitStage === "splitting" || splitStage === "revealing"
-                  ? "transform 0.85s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.85s ease"
-                  : "none",
-              transform:
-                splitStage === "splitting" || splitStage === "revealing" || splitStage === "done"
-                  ? "translate3d(-105%, -105%, 0) scale(0.96) rotateZ(-1deg)"
-                  : "translate3d(0, 0, 0)",
-              opacity: splitStage === "revealing" || splitStage === "done" ? 0 : 1,
-            }}
-          >
-            {/* Themed Mughal Invitation Panel Surface */}
-            <div
-              className={`w-full h-full relative border-b-2 border-[#D6B56D] ${
-                activeTheme === "emerald"
-                  ? "bg-gradient-to-br from-[#022019] via-[#093529] to-[#041a14]"
-                  : "bg-gradient-to-br from-[#1a0408] via-[#2d070f] to-[#140206]"
-              }`}
-            >
-              {/* Palace Arch Motif Texture */}
-              <div className="absolute inset-0 opacity-20 bg-[radial-gradient(circle_at_30%_30%,#D6B56D_1px,transparent_1px)] [background-size:24px_24px]" />
-              
-              {/* Corner Ornamental Accents */}
-              <div className="absolute top-6 left-6 w-20 h-20 border-t-2 border-l-2 border-[#D6B56D]/70 rounded-tl-2xl pointer-events-none" />
-              <div className="absolute top-8 left-8 w-14 h-14 border-t border-l border-[#D6B56D]/40 pointer-events-none" />
-
-              {/* Gold Filigree Ribbon */}
-              <div className="absolute top-1/4 left-1/4 -translate-x-1/2 -translate-y-1/2 text-center opacity-70">
-                <p className="font-serif italic text-xl sm:text-3xl text-[#ffe39f] tracking-widest">
-                  {activeTheme === "emerald" ? "The Walima Ceremony" : "The Royal Barat"}
-                </p>
-                <div className="w-24 h-0.5 bg-[#D6B56D] mx-auto mt-2 opacity-60" />
-              </div>
-            </div>
-          </div>
-
-          {/* BOTTOM-RIGHT DIAGONAL HALF */}
-          <div
-            className="absolute inset-0 w-full h-full will-change-transform"
-            style={{
-              clipPath: "polygon(100% 0, 100% 100%, 0 100%)",
-              transition:
-                splitStage === "splitting" || splitStage === "revealing"
-                  ? "transform 0.85s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.85s ease"
-                  : "none",
-              transform:
-                splitStage === "splitting" || splitStage === "revealing" || splitStage === "done"
-                  ? "translate3d(105%, 105%, 0) scale(0.96) rotateZ(-1deg)"
-                  : "translate3d(0, 0, 0)",
-              opacity: splitStage === "revealing" || splitStage === "done" ? 0 : 1,
-            }}
-          >
-            {/* Themed Mughal Invitation Panel Surface */}
-            <div
-              className={`w-full h-full relative border-t-2 border-[#D6B56D] ${
-                activeTheme === "emerald"
-                  ? "bg-gradient-to-tl from-[#022019] via-[#093529] to-[#041a14]"
-                  : "bg-gradient-to-tl from-[#1a0408] via-[#2d070f] to-[#140206]"
-              }`}
-            >
-              {/* Palace Arch Motif Texture */}
-              <div className="absolute inset-0 opacity-20 bg-[radial-gradient(circle_at_70%_70%,#D6B56D_1px,transparent_1px)] [background-size:24px_24px]" />
-              
-              {/* Corner Ornamental Accents */}
-              <div className="absolute bottom-6 right-6 w-20 h-20 border-b-2 border-r-2 border-[#D6B56D]/70 rounded-br-2xl pointer-events-none" />
-              <div className="absolute bottom-8 right-8 w-14 h-14 border-b border-r border-[#D6B56D]/40 pointer-events-none" />
-
-              {/* Gold Filigree Emblem */}
-              <div className="absolute bottom-1/4 right-1/4 translate-x-1/2 translate-y-1/2 text-center opacity-70">
-                <p className="font-serif italic text-xl sm:text-3xl text-[#ffe39f] tracking-widest">
-                  Ayesha &amp; Muhammad
-                </p>
-                <div className="w-24 h-0.5 bg-[#D6B56D] mx-auto mt-2 opacity-60" />
-              </div>
-            </div>
-          </div>
-
-          {/* CINEMATIC GOLD CUTTING LINE */}
-          <div
-            className="absolute inset-0 pointer-events-none"
-            style={{
-              opacity: splitStage === "drawing-line" ? 1 : 0,
-              transition: "opacity 0.22s ease",
-            }}
-          >
-            <svg className="w-full h-full" preserveAspectRatio="none" viewBox="0 0 100 100">
-              <line
-                x1="0"
-                y1="100"
-                x2="100"
-                y2="0"
-                stroke="#D6B56D"
-                strokeWidth="1.2"
-                strokeDasharray="142"
-                strokeDashoffset={splitStage === "drawing-line" ? "0" : "142"}
-                className="transition-all duration-250 ease-out"
-              />
-            </svg>
-          </div>
-        </div>
-      )}
     </TransitionContext.Provider>
   );
 }

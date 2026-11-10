@@ -1,9 +1,11 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import { Lock, Unlock } from "lucide-react";
 import { BismillahArabic, HangingLanternSVG } from "@/components/decorations/RoyalCardElements";
+
+const UNLOCK_KEY = "wedding_invitation_unlocked";
 
 interface RoyalLockGateProps {
   onUnlock: () => void;
@@ -19,15 +21,34 @@ export function RoyalLockGate({
   title = "This Wedding Invitation is Private",
 }: RoyalLockGateProps) {
   const [isOpening, setIsOpening] = useState(false);
+  const [alreadyUnlocked, setAlreadyUnlocked] = useState(false);
+
+  // On mount, check sessionStorage — if already unlocked, skip the gate
+  useEffect(() => {
+    try {
+      if (sessionStorage.getItem(UNLOCK_KEY) === "true") {
+        setAlreadyUnlocked(true);
+        onUnlock();
+      }
+    } catch {
+      // sessionStorage may be unavailable in some contexts
+    }
+  }, [onUnlock]);
 
   const handleUnlockClick = () => {
     setIsOpening(true);
+    try {
+      sessionStorage.setItem(UNLOCK_KEY, "true");
+    } catch {
+      // ignore
+    }
     setTimeout(() => {
       onUnlock();
     }, 500);
   };
 
-  if (isUnlocked) return null;
+  // Hide if already unlocked (either via prop or sessionStorage)
+  if (isUnlocked || alreadyUnlocked) return null;
 
   const bgImage =
     eventTheme === "emerald"

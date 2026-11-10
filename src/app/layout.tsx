@@ -45,7 +45,8 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${playfair.variable} ${cormorant.variable} ${poppins.variable} scroll-smooth antialiased`}
+      data-scroll-behavior="smooth"
+      className={`${playfair.variable} ${cormorant.variable} ${poppins.variable} antialiased`}
     >
       <body className="min-h-screen flex flex-col font-sans selection:bg-[#D6B56D]/30 selection:text-[#123D32]">
         <PageTransitionProvider>

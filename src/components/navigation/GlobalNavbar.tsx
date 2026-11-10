@@ -47,14 +47,14 @@ export function GlobalNavbar() {
         <a
           href="/"
           onClick={(e) => handleNavClick(e, "/")}
-          className="group flex items-center gap-3 transition-transform hover:scale-105"
+          className="group flex items-center gap-2 sm:gap-3 transition-transform hover:scale-105 shrink-0 min-w-0"
         >
-          <div className="relative flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#1b0409] border border-[#D6B56D] group-hover:border-[#ffe4a0] transition-colors">
-            <span className="font-serif text-[#ffe4a0] font-bold text-xs sm:text-sm tracking-widest">
+          <div className="relative flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#1b0409] border border-[#D6B56D] group-hover:border-[#ffe4a0] transition-colors shrink-0 overflow-hidden">
+            <span className="font-serif text-[#ffe4a0] font-bold text-[11px] sm:text-xs tracking-wide whitespace-nowrap leading-none">
               {weddingConfig.monogram}
             </span>
           </div>
-          <div className="flex flex-col text-left">
+          <div className="hidden sm:flex flex-col text-left whitespace-nowrap">
             <span className="text-[9px] uppercase font-sans tracking-[0.25em] text-[#D6B56D] font-semibold">
               Royal Wedding Suite
             </span>

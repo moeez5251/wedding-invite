@@ -324,7 +324,16 @@ function setupMobileTransition(
     rightHalf.style.transform = "translate3d(105%, 0, 0) scale(0.96)";
     rightHalf.style.opacity = "0";
 
+    let cleanedUp = false;
+    let cleanupTimer: ReturnType<typeof setTimeout> | null = null;
+
     const cleanup = () => {
+      if (cleanedUp) return;
+      cleanedUp = true;
+      if (cleanupTimer) {
+        clearTimeout(cleanupTimer);
+        cleanupTimer = null;
+      }
       if (overlay.parentNode) overlay.parentNode.removeChild(overlay);
       onFinished();
     };
@@ -336,7 +345,7 @@ function setupMobileTransition(
       }
     });
 
-    setTimeout(cleanup, 1200);
+    cleanupTimer = setTimeout(cleanup, 1200);
   };
 }
 
@@ -496,7 +505,16 @@ function setupDesktopTransition(
     halfB.style.transform = "translate3d(105%, 105%, 0) scale(0.92) rotateZ(2deg)";
     halfB.style.opacity = "0";
 
+    let cleanedUp = false;
+    let cleanupTimer: ReturnType<typeof setTimeout> | null = null;
+
     const cleanup = () => {
+      if (cleanedUp) return;
+      cleanedUp = true;
+      if (cleanupTimer) {
+        clearTimeout(cleanupTimer);
+        cleanupTimer = null;
+      }
       if (overlay.parentNode) overlay.parentNode.removeChild(overlay);
       onFinished();
     };
@@ -508,7 +526,7 @@ function setupDesktopTransition(
       }
     });
 
-    setTimeout(cleanup, 1400);
+    cleanupTimer = setTimeout(cleanup, 1400);
   };
 }
 
@@ -524,6 +542,39 @@ export function PageTransitionProvider({ children }: { children: ReactNode }) {
   const minTimeReachedRef = useRef(false);
   const routeReadyRef = useRef(false);
   const executeSplitRef = useRef<(() => void) | null>(null);
+  const activeOverlayRef = useRef<HTMLDivElement | null>(null);
+  const activeTimersRef = useRef<Set<number>>(new Set());
+
+  const clearAllTimers = useCallback(() => {
+    activeTimersRef.current.forEach((id) => clearTimeout(id));
+    activeTimersRef.current.clear();
+  }, []);
+
+  const safeTimeout = useCallback((fn: () => void, ms: number) => {
+    const id = window.setTimeout(() => {
+      activeTimersRef.current.delete(id);
+      fn();
+    }, ms);
+    activeTimersRef.current.add(id);
+    return id;
+  }, []);
+
+  const removeAllOverlays = useCallback(() => {
+    if (typeof document === "undefined") return;
+    const existing = document.querySelectorAll("[data-wedding-overlay]");
+    existing.forEach((el) => {
+      if (el.parentNode) el.parentNode.removeChild(el);
+    });
+    activeOverlayRef.current = null;
+  }, []);
+
+  // Cleanup on unmount
+  useEffect(() => {
+    return () => {
+      clearAllTimers();
+      removeAllOverlays();
+    };
+  }, [clearAllTimers, removeAllOverlays]);
 
   // 1. Eagerly preload all pages and backdrop images on mount
   useEffect(() => {
@@ -570,7 +621,7 @@ export function PageTransitionProvider({ children }: { children: ReactNode }) {
     if (!pendingTargetRef.current) return;
 
     const normalizedPending = pendingTargetRef.current.replace(/\/$/, "");
-    const normalizedCurrent = pathname.replace(/\/$/, "");
+    const normalizedCurrent = (pathname || "").replace(/\/$/, "");
 
     if (normalizedCurrent === normalizedPending || (normalizedPending === "" && normalizedCurrent === "")) {
       routeReadyRef.current = true;
@@ -582,16 +633,30 @@ export function PageTransitionProvider({ children }: { children: ReactNode }) {
     (targetUrl: string) => {
       const targetPath = targetUrl.split(/[?#]/)[0];
       const normalizedTarget = targetPath.replace(/\/$/, "");
-      const normalizedCurrent = pathname.replace(/\/$/, "");
+      const normalizedCurrent = (pathname || "").replace(/\/$/, "");
+      const normalizedPending = (pendingTargetRef.current || "").replace(/\/$/, "");
 
-      // If already on the requested page, ignore
-      if (normalizedTarget === normalizedCurrent) return;
-      if (isTransitioningRef.current) return;
+      // If already on the requested page and no pending transition:
+      if (normalizedTarget === normalizedCurrent && !pendingTargetRef.current) return;
+
+      // If user clicks the exact same target that is already actively pending, ignore duplicate click
+      if (pendingTargetRef.current && normalizedTarget === normalizedPending) {
+        return;
+      }
+
+      // If a transition was in flight to a DIFFERENT target or finishing, clear previous state cleanly!
+      clearAllTimers();
+      removeAllOverlays();
+
       isTransitioningRef.current = true;
+      pendingTargetRef.current = targetPath;
+      routeReadyRef.current = normalizedCurrent === normalizedTarget;
+      minTimeReachedRef.current = false;
+      executeSplitRef.current = null;
 
       ensureKeyframes();
 
-      // Immediately prefetch the target route to guarantee instant memory availability
+      // Immediately prefetch target route
       try {
         router.prefetch(targetUrl);
       } catch {}
@@ -606,18 +671,8 @@ export function PageTransitionProvider({ children }: { children: ReactNode }) {
         ? "The Royal Barat"
         : "Royal Wedding Suite";
 
-      // Reset coordination refs
-      pendingTargetRef.current = targetPath;
-      routeReadyRef.current = false;
-      minTimeReachedRef.current = false;
-
-      const onFinished = () => {
-        isTransitioningRef.current = false;
-        pendingTargetRef.current = null;
-        executeSplitRef.current = null;
-      };
-
       const overlay = document.createElement("div");
+      overlay.setAttribute("data-wedding-overlay", "true");
       Object.assign(overlay.style, {
         position: "fixed",
         inset: "0",
@@ -626,6 +681,16 @@ export function PageTransitionProvider({ children }: { children: ReactNode }) {
         overflow: "hidden",
         userSelect: "none",
       });
+      activeOverlayRef.current = overlay;
+
+      const onFinished = () => {
+        if (activeOverlayRef.current === overlay) {
+          activeOverlayRef.current = null;
+          isTransitioningRef.current = false;
+          pendingTargetRef.current = null;
+          executeSplitRef.current = null;
+        }
+      };
 
       // Setup the appropriate transition animation
       let executeSplitFn: () => void;
@@ -636,26 +701,34 @@ export function PageTransitionProvider({ children }: { children: ReactNode }) {
       }
       executeSplitRef.current = executeSplitFn;
 
-      // Navigate with Next.js router while the overlay covers the screen
+      // Navigate with Next.js router while overlay is present
       router.push(targetUrl);
 
       // Minimum time before opening (so user perceives the elegant gold emblem & petals)
       const minDuration = isMobile ? 320 : 360;
-      setTimeout(() => {
+      safeTimeout(() => {
         minTimeReachedRef.current = true;
         attemptReveal();
       }, minDuration);
 
-      // Maximum safety fallback timeout (if pathname hook doesn't fire, never leave user stuck)
-      setTimeout(() => {
+      // Safety fallback timeout: if route event takes long or was already matched, reveal
+      safeTimeout(() => {
         if (executeSplitRef.current) {
           routeReadyRef.current = true;
           minTimeReachedRef.current = true;
           attemptReveal();
         }
-      }, 2400);
+      }, 1500);
+
+      // Hard safety timeout: guarantee this overlay is never left orphaned in the DOM
+      safeTimeout(() => {
+        if (overlay.parentNode) {
+          overlay.parentNode.removeChild(overlay);
+        }
+        onFinished();
+      }, 2500);
     },
-    [router, pathname, attemptReveal],
+    [router, pathname, attemptReveal, clearAllTimers, removeAllOverlays, safeTimeout],
   );
 
   return (

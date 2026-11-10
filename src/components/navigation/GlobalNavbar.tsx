@@ -29,7 +29,6 @@ export function GlobalNavbar() {
 
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault();
-    if (pathname === href) return;
     navigateWithDiagonalSplit(href);
     setMobileMenuOpen(false);
   };

@@ -22,7 +22,7 @@ export default function BaratPage() {
   const [isUnlocked, setIsUnlocked] = useState(false);
   const event = weddingConfig.events.barat;
   const { bride, groom, venueTitle, awaitingPresenceText } = weddingConfig;
-  const { navigateWithDiagonalSplit } = useDiagonalTransition();
+  const { navigateWithDiagonalSplit, prefetchPage } = useDiagonalTransition();
 
   const handleSwitchToWalima = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -172,6 +172,8 @@ export default function BaratPage() {
         <div className="w-full max-w-4xl my-8 text-center">
           <button
             onClick={handleSwitchToWalima}
+            onMouseEnter={() => prefetchPage("/walima")}
+            onTouchStart={() => prefetchPage("/walima")}
             type="button"
             className="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-[#0a2820] border-2 border-[#D6B56D] text-sm font-sans font-semibold uppercase tracking-widest text-[#ffe39f] hover:bg-[#11382e] transition-colors cursor-pointer group"
           >

@@ -11,7 +11,7 @@ export function GlobalNavbar() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const { navigateWithDiagonalSplit } = useDiagonalTransition();
+  const { navigateWithDiagonalSplit, prefetchPage } = useDiagonalTransition();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -47,6 +47,8 @@ export function GlobalNavbar() {
         <a
           href="/"
           onClick={(e) => handleNavClick(e, "/")}
+          onMouseEnter={() => prefetchPage("/")}
+          onTouchStart={() => prefetchPage("/")}
           className="group flex items-center gap-2 sm:gap-3 transition-transform hover:scale-105 shrink-0 min-w-0"
         >
           <div className="relative flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#1b0409] border border-[#D6B56D] group-hover:border-[#ffe4a0] transition-colors shrink-0 overflow-hidden">
@@ -73,6 +75,8 @@ export function GlobalNavbar() {
                 key={link.name}
                 href={link.href}
                 onClick={(e) => handleNavClick(e, link.href)}
+                onMouseEnter={() => prefetchPage(link.href)}
+                onTouchStart={() => prefetchPage(link.href)}
                 className={`relative px-4 py-1.5 rounded-full text-xs font-semibold tracking-[0.2em] uppercase transition-all duration-300 ${
                   isActive
                     ? "bg-[#D6B56D] text-[#1b0409]"
@@ -97,6 +101,8 @@ export function GlobalNavbar() {
             <a
               href={pathname === "/barat" ? "/walima" : "/barat"}
               onClick={(e) => handleNavClick(e, pathname === "/barat" ? "/walima" : "/barat")}
+              onMouseEnter={() => prefetchPage(pathname === "/barat" ? "/walima" : "/barat")}
+              onTouchStart={() => prefetchPage(pathname === "/barat" ? "/walima" : "/barat")}
               className="hidden lg:flex items-center gap-2 text-xs uppercase tracking-wider font-semibold px-4 py-1.5 rounded-full border border-[#D6B56D]/70 bg-black/60 text-[#ffe4a0] hover:bg-[#D6B56D] hover:text-[#1b0409] transition-all cursor-pointer"
             >
               <span>{pathname === "/barat" ? "Explore Walima →" : "Explore Barat →"}</span>
@@ -132,6 +138,8 @@ export function GlobalNavbar() {
                 key={link.name}
                 href={link.href}
                 onClick={(e) => handleNavClick(e, link.href)}
+                onTouchStart={() => prefetchPage(link.href)}
+                onMouseEnter={() => prefetchPage(link.href)}
                 className={`py-2 px-4 rounded-xl text-xs font-semibold tracking-widest uppercase transition-all ${
                   isActive
                     ? "bg-[#D6B56D] text-[#180307]"

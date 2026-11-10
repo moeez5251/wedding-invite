@@ -5,54 +5,58 @@ import React, {
   useContext,
   useCallback,
   useRef,
+  useEffect,
   ReactNode,
 } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter, usePathname } from "next/navigation";
 
 interface TransitionContextType {
   navigateWithDiagonalSplit: (targetUrl: string) => void;
+  prefetchPage: (url: string) => void;
   isTransitioning: boolean;
 }
 
 const TransitionContext = createContext<TransitionContextType>({
   navigateWithDiagonalSplit: () => {},
+  prefetchPage: () => {},
   isTransitioning: false,
 });
 
 export const useDiagonalTransition = () => useContext(TransitionContext);
 
 // ──────────────────────────────────────────────────────────────
-//  Inject global keyframes (once per page load)
+//  Inject global keyframes once
 // ──────────────────────────────────────────────────────────────
 function ensureKeyframes() {
+  if (typeof document === "undefined") return;
   if (document.getElementById("__wt-keyframes")) return;
   const s = document.createElement("style");
   s.id = "__wt-keyframes";
   s.textContent = `
     @keyframes __wtParticle {
-      0%   { transform: translate(0,0) scale(1); opacity: 0.9; }
-      60%  { opacity: 0.5; }
+      0%   { transform: translate(0,0) scale(1); opacity: 0.95; }
+      60%  { opacity: 0.6; }
       100% { transform: translate(var(--dx), var(--dy)) scale(0); opacity: 0; }
     }
     @keyframes __wtShimmer {
       0%   { background-position: -200% 0; }
       100% { background-position: 200% 0; }
     }
-    @keyframes __wtRingSpin {
-      0%   { transform: translate(-50%, -50%) rotate(0deg); }
-      100% { transform: translate(-50%, -50%) rotate(360deg); }
+    @keyframes __wtPulseGlow {
+      0%, 100% { box-shadow: 0 0 16px rgba(214,181,109,0.35); }
+      50%      { box-shadow: 0 0 32px rgba(214,181,109,0.7), 0 0 48px rgba(214,181,109,0.3); }
     }
     @keyframes __wtPetalDrift {
-      0%   { transform: translate(0,0) rotate(0deg) scale(1); opacity: 0.8; }
-      50%  { opacity: 0.6; }
-      100% { transform: translate(var(--pdx), var(--pdy)) rotate(var(--pr)) scale(0.3); opacity: 0; }
+      0%   { transform: translate(0,0) rotate(0deg) scale(1); opacity: 0.85; }
+      50%  { opacity: 0.65; }
+      100% { transform: translate(var(--pdx), var(--pdy)) rotate(var(--pr)) scale(0.35); opacity: 0; }
     }
   `;
   document.head.appendChild(s);
 }
 
 // ──────────────────────────────────────────────────────────────
-//  Common palette helper
+//  Color palette helper
 // ──────────────────────────────────────────────────────────────
 function getPalette(isEmerald: boolean) {
   return {
@@ -66,22 +70,19 @@ function getPalette(isEmerald: boolean) {
 }
 
 // ──────────────────────────────────────────────────────────────
-//  MOBILE: Royal Golden Curtain Reveal
-//  Two vertical halves part like palace curtains with a gold
-//  center line, floating rose petals, and shimmer particles.
+//  MOBILE: Royal Palace Curtains with Emblem & Particles
 // ──────────────────────────────────────────────────────────────
-function buildMobileTransition(
+function setupMobileTransition(
   overlay: HTMLDivElement,
-  isEmerald: boolean,
-  router: ReturnType<typeof useRouter>,
-  targetUrl: string,
-  onDone: () => void,
-) {
-  const { bgFrom, bgVia, bgTo, gold, goldLight } = getPalette(isEmerald);
+  targetThemeEmerald: boolean,
+  targetLabelText: string,
+  onFinished: () => void,
+): () => void {
+  const { bgFrom, bgVia, gold, goldLight } = getPalette(targetThemeEmerald);
   const vw = window.innerWidth;
   const vh = window.innerHeight;
 
-  // ── Left curtain half ──
+  // Left curtain half
   const leftHalf = document.createElement("div");
   Object.assign(leftHalf.style, {
     position: "absolute",
@@ -97,7 +98,7 @@ function buildMobileTransition(
     overflow: "hidden",
   });
 
-  // ── Right curtain half ──
+  // Right curtain half
   const rightHalf = document.createElement("div");
   Object.assign(rightHalf.style, {
     position: "absolute",
@@ -113,7 +114,7 @@ function buildMobileTransition(
     overflow: "hidden",
   });
 
-  // ── Mughal arch silhouette on each half ──
+  // Mughal arch watermark on each half
   [leftHalf, rightHalf].forEach((half) => {
     const archSvg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
     archSvg.setAttribute("viewBox", "0 0 200 400");
@@ -123,7 +124,7 @@ function buildMobileTransition(
       inset: "0",
       width: "100%",
       height: "100%",
-      opacity: "0.07",
+      opacity: "0.08",
     });
     const arch = document.createElementNS("http://www.w3.org/2000/svg", "path");
     arch.setAttribute("d", "M40 400 L40 150 Q40 40 100 10 Q160 40 160 150 L160 400 Z");
@@ -134,7 +135,7 @@ function buildMobileTransition(
     half.appendChild(archSvg);
   });
 
-  // ── Corner filigree on each half ──
+  // Corner filigree on each half
   const addCorner = (el: HTMLElement, pos: string) => {
     const c = document.createElement("div");
     Object.assign(c.style, {
@@ -145,19 +146,19 @@ function buildMobileTransition(
     });
     if (pos === "tl") {
       c.style.top = "14px"; c.style.left = "14px";
-      c.style.borderTop = `2px solid ${gold}40`; c.style.borderLeft = `2px solid ${gold}40`;
+      c.style.borderTop = `2px solid ${gold}50`; c.style.borderLeft = `2px solid ${gold}50`;
       c.style.borderRadius = "8px 0 0 0";
     } else if (pos === "tr") {
       c.style.top = "14px"; c.style.right = "14px";
-      c.style.borderTop = `2px solid ${gold}40`; c.style.borderRight = `2px solid ${gold}40`;
+      c.style.borderTop = `2px solid ${gold}50`; c.style.borderRight = `2px solid ${gold}50`;
       c.style.borderRadius = "0 8px 0 0";
     } else if (pos === "bl") {
       c.style.bottom = "14px"; c.style.left = "14px";
-      c.style.borderBottom = `2px solid ${gold}40`; c.style.borderLeft = `2px solid ${gold}40`;
+      c.style.borderBottom = `2px solid ${gold}50`; c.style.borderLeft = `2px solid ${gold}50`;
       c.style.borderRadius = "0 0 0 8px";
     } else {
       c.style.bottom = "14px"; c.style.right = "14px";
-      c.style.borderBottom = `2px solid ${gold}40`; c.style.borderRight = `2px solid ${gold}40`;
+      c.style.borderBottom = `2px solid ${gold}50`; c.style.borderRight = `2px solid ${gold}50`;
       c.style.borderRadius = "0 0 8px 0";
     }
     el.appendChild(c);
@@ -165,7 +166,7 @@ function buildMobileTransition(
   addCorner(leftHalf, "tl"); addCorner(leftHalf, "bl");
   addCorner(rightHalf, "tr"); addCorner(rightHalf, "br");
 
-  // ── Center gold ornament line (vertical) ──
+  // Center vertical gold line
   const centerLine = document.createElement("div");
   Object.assign(centerLine.style, {
     position: "absolute",
@@ -175,12 +176,12 @@ function buildMobileTransition(
     width: "3px",
     height: "100%",
     background: `linear-gradient(to bottom, transparent, ${gold}, ${goldLight}, ${gold}, transparent)`,
-    opacity: "0.7",
+    opacity: "0.85",
     zIndex: "10",
-    transition: "opacity 0.3s ease",
+    transition: "opacity 0.28s ease",
   });
 
-  // ── Center monogram emblem ──
+  // Center royal emblem
   const emblem = document.createElement("div");
   Object.assign(emblem.style, {
     position: "absolute",
@@ -189,49 +190,53 @@ function buildMobileTransition(
     transform: "translate(-50%, -50%)",
     zIndex: "20",
     textAlign: "center",
-    opacity: "0.8",
-    transition: "opacity 0.4s ease, transform 0.6s cubic-bezier(0.22,1,0.36,1)",
+    opacity: "1",
+    transition: "opacity 0.35s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1)",
   });
+
   const emblemCircle = document.createElement("div");
   Object.assign(emblemCircle.style, {
-    width: "56px",
-    height: "56px",
+    width: "60px",
+    height: "60px",
     borderRadius: "50%",
     border: `2px solid ${gold}`,
-    background: `${bgFrom}ee`,
+    background: `${bgFrom}f5`,
     display: "flex",
     alignItems: "center",
     justifyContent: "center",
     margin: "0 auto",
-    boxShadow: `0 0 20px ${gold}30`,
+    animation: "__wtPulseGlow 1.8s ease-in-out infinite",
   });
+
   const emblemText = document.createElement("span");
   Object.assign(emblemText.style, {
     fontFamily: "var(--font-playfair), Georgia, serif",
     color: goldLight,
-    fontSize: "14px",
+    fontSize: "15px",
     fontWeight: "700",
     letterSpacing: "1px",
+    whiteSpace: "nowrap",
   });
   emblemText.textContent = "A & M";
   emblemCircle.appendChild(emblemText);
   emblem.appendChild(emblemCircle);
 
-  // Event label below emblem
+  // Destination Ceremony Label
   const eventLabel = document.createElement("p");
   Object.assign(eventLabel.style, {
     fontFamily: "var(--font-playfair), Georgia, serif",
     fontStyle: "italic",
     color: goldLight,
-    fontSize: "11px",
-    letterSpacing: "2px",
-    marginTop: "8px",
-    opacity: "0.7",
+    fontSize: "12px",
+    letterSpacing: "2.5px",
+    marginTop: "10px",
+    opacity: "0.9",
+    whiteSpace: "nowrap",
   });
-  eventLabel.textContent = isEmerald ? "The Walima" : "The Barat";
+  eventLabel.textContent = targetLabelText;
   emblem.appendChild(eventLabel);
 
-  // ── Floating rose petal particles ──
+  // Floating rose petals
   const petalContainer = document.createElement("div");
   Object.assign(petalContainer.style, {
     position: "absolute",
@@ -241,40 +246,40 @@ function buildMobileTransition(
     zIndex: "15",
   });
 
-  for (let i = 0; i < 16; i++) {
+  for (let i = 0; i < 18; i++) {
     const petal = document.createElement("div");
     const size = 6 + Math.random() * 8;
-    const startX = vw * 0.4 + Math.random() * vw * 0.2;
-    const startY = vh * 0.3 + Math.random() * vh * 0.4;
-    const dx = (Math.random() - 0.5) * vw * 0.6;
-    const dy = (Math.random() - 0.5) * vh * 0.5;
+    const startX = vw * 0.35 + Math.random() * vw * 0.3;
+    const startY = vh * 0.25 + Math.random() * vh * 0.5;
+    const dx = (Math.random() - 0.5) * vw * 0.7;
+    const dy = (Math.random() - 0.5) * vh * 0.6;
     const rot = (Math.random() - 0.5) * 360;
-    const color = Math.random() > 0.5 ? gold : (isEmerald ? "#4a9e7e" : "#a03050");
+    const color = Math.random() > 0.45 ? gold : (targetThemeEmerald ? "#4ea382" : "#9e2844");
     Object.assign(petal.style, {
       position: "absolute",
       left: `${startX}px`,
       top: `${startY}px`,
       width: `${size}px`,
-      height: `${size * 1.4}px`,
+      height: `${size * 1.35}px`,
       borderRadius: "50% 50% 50% 0",
       background: color,
       opacity: "0",
       "--pdx": `${dx}px`,
       "--pdy": `${dy}px`,
       "--pr": `${rot}deg`,
-      animation: `__wtPetalDrift ${0.7 + Math.random() * 0.5}s ease-out ${0.25 + Math.random() * 0.2}s forwards`,
+      animation: `__wtPetalDrift ${0.7 + Math.random() * 0.5}s ease-out ${0.1 + Math.random() * 0.2}s forwards`,
       pointerEvents: "none",
     } as Record<string, string>);
     petalContainer.appendChild(petal);
   }
 
-  // ── Gold sparkle particles along center ──
-  for (let i = 0; i < 10; i++) {
+  // Gold sparkle dust along center line
+  for (let i = 0; i < 12; i++) {
     const spark = document.createElement("div");
-    const sz = 2 + Math.random() * 3;
-    const sy = (i / 10) * vh;
-    const dx = (Math.random() - 0.5) * 60;
-    const dy = (Math.random() - 0.5) * 40;
+    const sz = 2.5 + Math.random() * 3;
+    const sy = (i / 12) * vh;
+    const dx = (Math.random() - 0.5) * 70;
+    const dy = (Math.random() - 0.5) * 50;
     Object.assign(spark.style, {
       position: "absolute",
       left: `${vw / 2}px`,
@@ -287,13 +292,12 @@ function buildMobileTransition(
       opacity: "0",
       "--dx": `${dx}px`,
       "--dy": `${dy}px`,
-      animation: `__wtParticle ${0.5 + Math.random() * 0.4}s ease-out ${0.2 + Math.random() * 0.15}s forwards`,
+      animation: `__wtParticle ${0.55 + Math.random() * 0.4}s ease-out ${0.1 + Math.random() * 0.15}s forwards`,
       pointerEvents: "none",
     } as Record<string, string>);
     petalContainer.appendChild(spark);
   }
 
-  // ── Assemble ──
   overlay.appendChild(leftHalf);
   overlay.appendChild(rightHalf);
   overlay.appendChild(centerLine);
@@ -301,24 +305,13 @@ function buildMobileTransition(
   overlay.appendChild(petalContainer);
   document.body.appendChild(overlay);
 
-  // ── ANIMATION TIMELINE ──
-
-  // Stage 1: Show curtains + emblem (brief hold ~300ms)
-  requestAnimationFrame(() => {
-    // Everything is visible, petals start animating via CSS
-  });
-
-  // Stage 2: Part the curtains + navigate (at 320ms)
-  setTimeout(() => {
-    router.push(targetUrl);
-
-    // Fade center elements
+  // Return the executeSplit function (called when the destination route is ready!)
+  return function executeSplit() {
     centerLine.style.opacity = "0";
     emblem.style.opacity = "0";
-    emblem.style.transform = "translate(-50%, -50%) scale(1.3)";
+    emblem.style.transform = "translate(-50%, -50%) scale(1.18)";
 
-    // Curtain animation
-    const dur = "0.7s";
+    const dur = "0.75s";
     const ease = "cubic-bezier(0.22, 1, 0.36, 1)";
     const css = `transform ${dur} ${ease}, opacity ${dur} ease`;
     leftHalf.style.transition = css;
@@ -326,38 +319,40 @@ function buildMobileTransition(
 
     void leftHalf.offsetHeight;
 
-    leftHalf.style.transform = "translate3d(-105%, 0, 0) scale(0.95)";
+    leftHalf.style.transform = "translate3d(-105%, 0, 0) scale(0.96)";
     leftHalf.style.opacity = "0";
-    rightHalf.style.transform = "translate3d(105%, 0, 0) scale(0.95)";
+    rightHalf.style.transform = "translate3d(105%, 0, 0) scale(0.96)";
     rightHalf.style.opacity = "0";
 
-    // Cleanup
     const cleanup = () => {
       if (overlay.parentNode) overlay.parentNode.removeChild(overlay);
-      onDone();
+      onFinished();
     };
+
     leftHalf.addEventListener("transitionend", function h(e) {
-      if (e.propertyName === "transform") { leftHalf.removeEventListener("transitionend", h); cleanup(); }
+      if (e.propertyName === "transform") {
+        leftHalf.removeEventListener("transitionend", h);
+        cleanup();
+      }
     });
+
     setTimeout(cleanup, 1200);
-  }, 320);
+  };
 }
 
 // ──────────────────────────────────────────────────────────────
-//  DESKTOP: Diagonal Split & Reveal (existing, polished)
+//  DESKTOP: Diagonal Split & Reveal
 // ──────────────────────────────────────────────────────────────
-function buildDesktopTransition(
+function setupDesktopTransition(
   overlay: HTMLDivElement,
-  isEmerald: boolean,
-  router: ReturnType<typeof useRouter>,
-  targetUrl: string,
-  onDone: () => void,
-) {
-  const { bgFrom, bgVia, bgTo, gold, goldLight, goldDim } = getPalette(isEmerald);
+  targetThemeEmerald: boolean,
+  targetLabelText: string,
+  onFinished: () => void,
+): () => void {
+  const { bgFrom, bgVia, bgTo, gold, goldLight, goldDim } = getPalette(targetThemeEmerald);
   const vw = window.innerWidth;
   const vh = window.innerHeight;
 
-  // ── Helper: create diagonal half ──
   const makeHalf = (clipPath: string, gradDir: string, corner: "tl" | "br") => {
     const el = document.createElement("div");
     Object.assign(el.style, {
@@ -367,22 +362,18 @@ function buildDesktopTransition(
       background: `linear-gradient(${gradDir}, ${bgFrom}, ${bgVia}, ${bgTo})`,
     });
 
-    // Mughal arch
+    // Arch silhouette
     const archSvg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
     archSvg.setAttribute("viewBox", "0 0 400 500");
     archSvg.setAttribute("preserveAspectRatio", "xMidYMid slice");
-    Object.assign(archSvg.style, { position: "absolute", inset: "0", width: "100%", height: "100%", opacity: "0.06" });
+    Object.assign(archSvg.style, { position: "absolute", inset: "0", width: "100%", height: "100%", opacity: "0.07" });
     const ap = document.createElementNS("http://www.w3.org/2000/svg", "path");
     ap.setAttribute("d", "M80 500 L80 200 Q80 80 200 30 Q320 80 320 200 L320 500 Z");
     ap.setAttribute("fill", "none"); ap.setAttribute("stroke", gold); ap.setAttribute("stroke-width", "3");
     archSvg.appendChild(ap);
-    const ap2 = document.createElementNS("http://www.w3.org/2000/svg", "path");
-    ap2.setAttribute("d", "M110 500 L110 220 Q110 110 200 65 Q290 110 290 220 L290 500 Z");
-    ap2.setAttribute("fill", "none"); ap2.setAttribute("stroke", gold); ap2.setAttribute("stroke-width", "1.5");
-    archSvg.appendChild(ap2);
     el.appendChild(archSvg);
 
-    // Corner ornaments
+    // Corner filigree
     const mkC = (t: string, l: string, r: string, b: string, sides: string, rad: string, sz: string) => {
       const c = document.createElement("div");
       Object.assign(c.style, { position: "absolute", top: t, left: l, right: r, bottom: b, width: sz, height: sz, pointerEvents: "none" });
@@ -404,24 +395,24 @@ function buildDesktopTransition(
       el.appendChild(mkC("auto", "auto", "24px", "24px", "bottom,right", "0 0 6px 0", "36px"));
     }
 
-    // Shimmer
+    // Shimmer effect
     const shim = document.createElement("div");
     Object.assign(shim.style, {
       position: "absolute", inset: "0", clipPath, pointerEvents: "none",
       background: `linear-gradient(90deg, transparent 40%, ${goldLight} 50%, transparent 60%)`,
-      backgroundSize: "200% 100%", animation: "__wtShimmer 1.5s ease-in-out 0.3s 1",
+      backgroundSize: "200% 100%", animation: "__wtShimmer 1.5s ease-in-out infinite",
       opacity: "0.15", mixBlendMode: "screen",
     });
     el.appendChild(shim);
 
-    // Label
+    // Destination text
     const lbl = document.createElement("div");
-    Object.assign(lbl.style, { position: "absolute", pointerEvents: "none", opacity: "0.55", textAlign: "center" });
+    Object.assign(lbl.style, { position: "absolute", pointerEvents: "none", opacity: "0.65", textAlign: "center" });
     if (corner === "tl") { lbl.style.top = "22%"; lbl.style.left = "18%"; }
     else { lbl.style.bottom = "22%"; lbl.style.right = "18%"; }
     const lt = document.createElement("p");
     Object.assign(lt.style, { fontFamily: "var(--font-playfair), Georgia, serif", fontStyle: "italic", fontSize: "26px", color: goldLight, letterSpacing: "3px", margin: "0" });
-    lt.textContent = corner === "tl" ? (isEmerald ? "The Walima" : "The Barat") : "Ayesha & Muhammad";
+    lt.textContent = corner === "tl" ? targetLabelText : "Ayesha & Muhammad";
     lbl.appendChild(lt);
     const ll = document.createElement("div");
     Object.assign(ll.style, { width: "64px", height: "1px", background: gold, margin: "6px auto 0", opacity: "0.5" });
@@ -434,17 +425,17 @@ function buildDesktopTransition(
   const halfA = makeHalf("polygon(0 0, 100% 0, 0 100%)", "to bottom right", "tl");
   const halfB = makeHalf("polygon(100% 0, 100% 100%, 0 100%)", "to top left", "br");
 
-  // ── Gold cutting line SVG ──
+  // Cutting line SVG
   const svgNS = "http://www.w3.org/2000/svg";
   const svgWrap = document.createElement("div");
-  Object.assign(svgWrap.style, { position: "absolute", inset: "0", pointerEvents: "none", opacity: "1", transition: "opacity 0.35s ease" });
+  Object.assign(svgWrap.style, { position: "absolute", inset: "0", pointerEvents: "none", opacity: "1", transition: "opacity 0.3s ease" });
   const svg = document.createElementNS(svgNS, "svg");
   svg.setAttribute("viewBox", "0 0 100 100"); svg.setAttribute("preserveAspectRatio", "none");
   svg.style.width = "100%"; svg.style.height = "100%";
-  // Glow filter
+
   const defs = document.createElementNS(svgNS, "defs");
   const filt = document.createElementNS(svgNS, "filter");
-  filt.setAttribute("id", "__wtGlow"); filt.setAttribute("x", "-50%"); filt.setAttribute("y", "-50%"); filt.setAttribute("width", "200%"); filt.setAttribute("height", "200%");
+  filt.setAttribute("id", "__wtGlowD"); filt.setAttribute("x", "-50%"); filt.setAttribute("y", "-50%"); filt.setAttribute("width", "200%"); filt.setAttribute("height", "200%");
   const bl = document.createElementNS(svgNS, "feGaussianBlur"); bl.setAttribute("stdDeviation", "1.5"); bl.setAttribute("result", "g"); filt.appendChild(bl);
   const mg = document.createElementNS(svgNS, "feMerge");
   const mn1 = document.createElementNS(svgNS, "feMergeNode"); mn1.setAttribute("in", "g"); mg.appendChild(mn1);
@@ -457,30 +448,30 @@ function buildDesktopTransition(
     l.setAttribute("stroke", color); l.setAttribute("stroke-width", sw);
     l.setAttribute("stroke-dasharray", "142"); l.setAttribute("stroke-dashoffset", "142");
     l.style.transition = "stroke-dashoffset 0.35s ease-out";
-    if (filter) { l.setAttribute("filter", filter); l.style.opacity = "0.6"; }
+    if (filter) { l.setAttribute("filter", filter); l.style.opacity = "0.7"; }
     return l;
   };
-  const glowL = mkLine("3", gold, "url(#__wtGlow)");
-  const sharpL = mkLine("1", goldLight);
+  const glowL = mkLine("3.5", gold, "url(#__wtGlowD)");
+  const sharpL = mkLine("1.2", goldLight);
   svg.appendChild(glowL); svg.appendChild(sharpL);
   svgWrap.appendChild(svg);
 
-  // ── Particles ──
+  // Particles
   const pc = document.createElement("div");
   Object.assign(pc.style, { position: "absolute", inset: "0", pointerEvents: "none", overflow: "hidden" });
-  for (let i = 0; i < 20; i++) {
-    const t = (i + 0.5) / 20;
+  for (let i = 0; i < 22; i++) {
+    const t = (i + 0.5) / 22;
     const p = document.createElement("div");
-    const sz = 2 + Math.random() * 4;
-    const dx = (Math.random() - 0.5) * 80;
-    const dy = (Math.random() - 0.5) * 80;
+    const sz = 2.5 + Math.random() * 4;
+    const dx = (Math.random() - 0.5) * 90;
+    const dy = (Math.random() - 0.5) * 90;
     Object.assign(p.style, {
       position: "absolute", left: `${t * vw}px`, top: `${(1 - t) * vh}px`,
       width: `${sz}px`, height: `${sz}px`, borderRadius: "50%",
       background: Math.random() > 0.4 ? gold : goldLight,
       boxShadow: `0 0 ${sz + 2}px ${gold}`, opacity: "0",
       "--dx": `${dx}px`, "--dy": `${dy}px`,
-      animation: `__wtParticle ${0.6 + Math.random() * 0.5}s ease-out ${0.3 + Math.random() * 0.15}s forwards`,
+      animation: `__wtParticle ${0.6 + Math.random() * 0.5}s ease-out ${0.15 + Math.random() * 0.2}s forwards`,
     } as Record<string, string>);
     pc.appendChild(p);
   }
@@ -488,64 +479,190 @@ function buildDesktopTransition(
   overlay.appendChild(halfA); overlay.appendChild(halfB); overlay.appendChild(svgWrap); overlay.appendChild(pc);
   document.body.appendChild(overlay);
 
-  // ── Timeline ──
   requestAnimationFrame(() => {
     glowL.setAttribute("stroke-dashoffset", "0");
     sharpL.setAttribute("stroke-dashoffset", "0");
   });
 
-  setTimeout(() => {
-    router.push(targetUrl);
+  // Return the executeSplit function
+  return function executeSplit() {
     svgWrap.style.opacity = "0";
-    const css = "transform 0.9s cubic-bezier(0.22,1,0.36,1), opacity 0.9s ease";
+    const css = "transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.85s ease";
     halfA.style.transition = css; halfB.style.transition = css;
     void halfA.offsetHeight;
-    halfA.style.transform = "translate3d(-105%,-105%,0) scale(0.92) rotateZ(-2deg)"; halfA.style.opacity = "0";
-    halfB.style.transform = "translate3d(105%,105%,0) scale(0.92) rotateZ(2deg)"; halfB.style.opacity = "0";
-    const cleanup = () => { if (overlay.parentNode) overlay.parentNode.removeChild(overlay); onDone(); };
+
+    halfA.style.transform = "translate3d(-105%, -105%, 0) scale(0.92) rotateZ(-2deg)";
+    halfA.style.opacity = "0";
+    halfB.style.transform = "translate3d(105%, 105%, 0) scale(0.92) rotateZ(2deg)";
+    halfB.style.opacity = "0";
+
+    const cleanup = () => {
+      if (overlay.parentNode) overlay.parentNode.removeChild(overlay);
+      onFinished();
+    };
+
     halfA.addEventListener("transitionend", function h(e) {
-      if (e.propertyName === "transform") { halfA.removeEventListener("transitionend", h); cleanup(); }
+      if (e.propertyName === "transform") {
+        halfA.removeEventListener("transitionend", h);
+        cleanup();
+      }
     });
-    setTimeout(cleanup, 1600);
-  }, 380);
+
+    setTimeout(cleanup, 1400);
+  };
 }
 
 // ══════════════════════════════════════════════════════════════
-//  PROVIDER
+//  PROVIDER WITH PRELOAD & ROUTE-SYNCED SPLIT
 // ══════════════════════════════════════════════════════════════
 export function PageTransitionProvider({ children }: { children: ReactNode }) {
   const router = useRouter();
+  const pathname = usePathname();
+
   const isTransitioningRef = useRef(false);
+  const pendingTargetRef = useRef<string | null>(null);
+  const minTimeReachedRef = useRef(false);
+  const routeReadyRef = useRef(false);
+  const executeSplitRef = useRef<(() => void) | null>(null);
+
+  // 1. Eagerly preload all pages and backdrop images on mount
+  useEffect(() => {
+    try {
+      router.prefetch("/");
+      router.prefetch("/barat");
+      router.prefetch("/walima");
+    } catch {}
+
+    if (typeof window !== "undefined") {
+      const bgImages = [
+        "/images/backgrounds/barat-arch-backdrop.jpg",
+        "/images/backgrounds/walima-arch-backdrop.jpg",
+      ];
+      bgImages.forEach((src) => {
+        const img = new window.Image();
+        img.src = src;
+      });
+    }
+  }, [router]);
+
+  // Helper for components to prefetch on hover or touch
+  const prefetchPage = useCallback(
+    (url: string) => {
+      try {
+        router.prefetch(url);
+      } catch {}
+    },
+    [router],
+  );
+
+  // Trigger the split ONLY when both minimum display time has elapsed AND route is mounted!
+  const attemptReveal = useCallback(() => {
+    if (routeReadyRef.current && minTimeReachedRef.current && executeSplitRef.current) {
+      const doSplit = executeSplitRef.current;
+      executeSplitRef.current = null;
+      pendingTargetRef.current = null;
+      doSplit();
+    }
+  }, []);
+
+  // Watch Next.js pathname changes to confirm the new page has rendered underneath
+  useEffect(() => {
+    if (!pendingTargetRef.current) return;
+
+    const normalizedPending = pendingTargetRef.current.replace(/\/$/, "");
+    const normalizedCurrent = pathname.replace(/\/$/, "");
+
+    if (normalizedCurrent === normalizedPending || (normalizedPending === "" && normalizedCurrent === "")) {
+      routeReadyRef.current = true;
+      attemptReveal();
+    }
+  }, [pathname, attemptReveal]);
 
   const navigateWithDiagonalSplit = useCallback(
     (targetUrl: string) => {
+      const targetPath = targetUrl.split(/[?#]/)[0];
+      const normalizedTarget = targetPath.replace(/\/$/, "");
+      const normalizedCurrent = pathname.replace(/\/$/, "");
+
+      // If already on the requested page, ignore
+      if (normalizedTarget === normalizedCurrent) return;
       if (isTransitioningRef.current) return;
       isTransitioningRef.current = true;
+
       ensureKeyframes();
 
+      // Immediately prefetch the target route to guarantee instant memory availability
+      try {
+        router.prefetch(targetUrl);
+      } catch {}
+
       const isMobile = window.innerWidth < 640;
-      const isEmerald = window.location.pathname.includes("walima");
-      const onDone = () => { isTransitioningRef.current = false; };
+      const isWalima = targetUrl.includes("walima");
+      const isBarat = targetUrl.includes("barat");
+      const targetThemeEmerald = isWalima;
+      const targetLabelText = isWalima
+        ? "The Walima Ceremony"
+        : isBarat
+        ? "The Royal Barat"
+        : "Royal Wedding Suite";
+
+      // Reset coordination refs
+      pendingTargetRef.current = targetPath;
+      routeReadyRef.current = false;
+      minTimeReachedRef.current = false;
+
+      const onFinished = () => {
+        isTransitioningRef.current = false;
+        pendingTargetRef.current = null;
+        executeSplitRef.current = null;
+      };
 
       const overlay = document.createElement("div");
       Object.assign(overlay.style, {
-        position: "fixed", inset: "0", zIndex: "99999",
-        pointerEvents: "none", overflow: "hidden", userSelect: "none",
+        position: "fixed",
+        inset: "0",
+        zIndex: "99999",
+        pointerEvents: "none",
+        overflow: "hidden",
+        userSelect: "none",
       });
 
+      // Setup the appropriate transition animation
+      let executeSplitFn: () => void;
       if (isMobile) {
-        buildMobileTransition(overlay, isEmerald, router, targetUrl, onDone);
+        executeSplitFn = setupMobileTransition(overlay, targetThemeEmerald, targetLabelText, onFinished);
       } else {
-        buildDesktopTransition(overlay, isEmerald, router, targetUrl, onDone);
+        executeSplitFn = setupDesktopTransition(overlay, targetThemeEmerald, targetLabelText, onFinished);
       }
+      executeSplitRef.current = executeSplitFn;
+
+      // Navigate with Next.js router while the overlay covers the screen
+      router.push(targetUrl);
+
+      // Minimum time before opening (so user perceives the elegant gold emblem & petals)
+      const minDuration = isMobile ? 320 : 360;
+      setTimeout(() => {
+        minTimeReachedRef.current = true;
+        attemptReveal();
+      }, minDuration);
+
+      // Maximum safety fallback timeout (if pathname hook doesn't fire, never leave user stuck)
+      setTimeout(() => {
+        if (executeSplitRef.current) {
+          routeReadyRef.current = true;
+          minTimeReachedRef.current = true;
+          attemptReveal();
+        }
+      }, 2400);
     },
-    [router],
+    [router, pathname, attemptReveal],
   );
 
   return (
     <TransitionContext.Provider
       value={{
         navigateWithDiagonalSplit,
+        prefetchPage,
         isTransitioning: isTransitioningRef.current,
       }}
     >

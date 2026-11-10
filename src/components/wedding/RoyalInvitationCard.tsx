@@ -19,7 +19,7 @@ interface RoyalInvitationCardProps {
 export function RoyalInvitationCard({ activeTab = "all" }: RoyalInvitationCardProps) {
   const { bride, groom, events, venueTitle, venueName, venueAddress, awaitingPresenceText } =
     weddingConfig;
-  const { navigateWithDiagonalSplit } = useDiagonalTransition();
+  const { navigateWithDiagonalSplit, prefetchPage } = useDiagonalTransition();
 
   const handleCardClick = (e: React.MouseEvent, path: string) => {
     e.preventDefault();
@@ -75,6 +75,8 @@ export function RoyalInvitationCard({ activeTab = "all" }: RoyalInvitationCardPr
         {/* BARAT TILE */}
         <div
           onClick={(e) => handleCardClick(e, "/barat")}
+          onMouseEnter={() => prefetchPage("/barat")}
+          onTouchStart={() => prefetchPage("/barat")}
           className="group relative rounded-2xl p-5 sm:p-7 border border-[#D6B56D]/70 bg-[#28060d] hover:bg-[#380913] transition-colors duration-200 flex flex-col items-center text-center cursor-pointer overflow-hidden"
         >
           <div className="absolute top-2 left-2 w-4 h-4 border-t border-l border-[#D6B56D]/50" />
@@ -105,6 +107,8 @@ export function RoyalInvitationCard({ activeTab = "all" }: RoyalInvitationCardPr
         {/* WALIMA TILE */}
         <div
           onClick={(e) => handleCardClick(e, "/walima")}
+          onMouseEnter={() => prefetchPage("/walima")}
+          onTouchStart={() => prefetchPage("/walima")}
           className="group relative rounded-2xl p-5 sm:p-7 border border-[#D6B56D]/70 bg-[#081f18] hover:bg-[#0c2b21] transition-colors duration-200 flex flex-col items-center text-center cursor-pointer overflow-hidden"
         >
           <div className="absolute top-2 left-2 w-4 h-4 border-t border-l border-[#D6B56D]/50" />

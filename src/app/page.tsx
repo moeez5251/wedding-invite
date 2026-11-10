@@ -16,7 +16,7 @@ export default function HomePage() {
   const [copied, setCopied] = useState(false);
   const barat = weddingConfig.events.barat;
   const walima = weddingConfig.events.walima;
-  const { navigateWithDiagonalSplit } = useDiagonalTransition();
+  const { navigateWithDiagonalSplit, prefetchPage } = useDiagonalTransition();
 
   const handleShare = () => {
     if (navigator.share) {
@@ -102,6 +102,8 @@ export default function HomePage() {
         <div className="w-full max-w-4xl mt-12 grid grid-cols-1 md:grid-cols-2 gap-4">
           <div
             onClick={(e) => handleNavigate(e, "/barat")}
+            onMouseEnter={() => prefetchPage("/barat")}
+            onTouchStart={() => prefetchPage("/barat")}
             className="p-5 rounded-2xl bg-[#28060d] border border-[#D6B56D]/60 flex items-center justify-between hover:bg-[#380913] transition-colors cursor-pointer group"
           >
             <div>
@@ -120,6 +122,8 @@ export default function HomePage() {
 
           <div
             onClick={(e) => handleNavigate(e, "/walima")}
+            onMouseEnter={() => prefetchPage("/walima")}
+            onTouchStart={() => prefetchPage("/walima")}
             className="p-5 rounded-2xl bg-[#092b21] border border-[#D6B56D]/60 flex items-center justify-between hover:bg-[#0e3b2e] transition-colors cursor-pointer group"
           >
             <div>

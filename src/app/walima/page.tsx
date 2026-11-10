@@ -22,7 +22,7 @@ export default function WalimaPage() {
   const [isUnlocked, setIsUnlocked] = useState(false);
   const event = weddingConfig.events.walima;
   const { bride, groom, venueTitle, awaitingPresenceText } = weddingConfig;
-  const { navigateWithDiagonalSplit } = useDiagonalTransition();
+  const { navigateWithDiagonalSplit, prefetchPage } = useDiagonalTransition();
 
   const handleSwitchToBarat = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -163,7 +163,6 @@ export default function WalimaPage() {
           <VenueSection eventKey="walima" event={event} />
         </div>
 
-        {/* RSVP FORM */}
         <div className="w-full max-w-4xl my-6">
           <RSVPSection eventKey="walima" eventTitle="The Walima Reception" />
         </div>
@@ -172,6 +171,8 @@ export default function WalimaPage() {
         <div className="w-full max-w-4xl my-8 text-center">
           <button
             onClick={handleSwitchToBarat}
+            onMouseEnter={() => prefetchPage("/barat")}
+            onTouchStart={() => prefetchPage("/barat")}
             type="button"
             className="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-[#3e0a15] border-2 border-[#D6B56D] text-sm font-sans font-semibold uppercase tracking-widest text-[#ffe39f] hover:bg-[#520f1e] transition-colors cursor-pointer group"
           >

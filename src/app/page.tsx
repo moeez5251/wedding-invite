@@ -2,29 +2,34 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import { weddingConfig } from "@/config/wedding";
 import { RoyalLockGate } from "@/components/hero/RoyalLockGate";
-import { RoyalInvitationCard } from "@/components/wedding/RoyalInvitationCard";
+import {
+  BismillahArabic,
+  RoyalOrnamentDivider,
+  HangingLanternSVG,
+  WalimaClocheIcon,
+  MosqueSkylineSVG,
+} from "@/components/decorations/RoyalCardElements";
+import { WeddingCountdown } from "@/components/countdown/WeddingCountdown";
+import { VenueSection } from "@/components/venue/VenueSection";
 import { FloatingPetals } from "@/components/decorations/MughalOrnaments";
-import { MapPin, CalendarPlus, ArrowRight, Share2, Check } from "lucide-react";
+import { MapPin, CalendarPlus, Share2, Check } from "lucide-react";
 import { downloadCalendarEvent } from "@/lib/calendar";
-import { useDiagonalTransition } from "@/components/transitions/DiagonalSplitTransition";
 
-export default function HomePage() {
+export default function WalimaHomePage() {
   const [isUnlocked, setIsUnlocked] = useState(false);
   const [copied, setCopied] = useState(false);
-  const barat = weddingConfig.events.barat;
-  const walima = weddingConfig.events.walima;
-  const { navigateWithDiagonalSplit, prefetchPage } = useDiagonalTransition();
+  const event = weddingConfig.events.walima;
+  const { bride, groom, venueTitle, awaitingPresenceText } = weddingConfig;
 
   const handleShare = () => {
     if (navigator.share) {
       navigator.share({
-        title: "Wedding of Ayesha & Muhammad",
-        text: "You are cordially invited to celebrate the Barat & Walima of Ayesha & Muhammad in Lahore.",
+        title: "Walima Reception of Talha & Shaha",
+        text: "You are cordially invited to celebrate the Royal Walima Reception of Talha Ilyas & Shaha Hamid at Pearl Continental Hotel Lahore.",
         url: window.location.href,
-      }).catch(() => { });
+      }).catch(() => {});
     } else {
       navigator.clipboard.writeText(window.location.href);
       setCopied(true);
@@ -32,113 +37,179 @@ export default function HomePage() {
     }
   };
 
-  const handleNavigate = (e: React.MouseEvent, path: string) => {
-    e.preventDefault();
-    navigateWithDiagonalSplit(path);
-  };
-
   return (
-    <div className="relative w-full min-h-screen bg-[#0d0205] text-[#FFF8EB] flex flex-col font-sans overflow-x-hidden">
-      {/* 1. ROYAL PRIVATE INVITATION UNLOCK GATE */}
+    <div className="relative w-full min-h-screen bg-[#02100c] text-[#FFF8EB] flex flex-col font-sans overflow-x-hidden">
+      {/* 1. ROYAL UNLOCKING GATE SPECIFIC TO WALIMA */}
       <RoyalLockGate
         isUnlocked={isUnlocked}
         onUnlock={() => setIsUnlocked(true)}
-        eventTheme="crimson"
-        title="This Wedding Invitation is Private"
+        eventTheme="emerald"
+        title="Walima Reception — Private Invitation"
       />
 
-      {/* BACKGROUND MUGHAL PALACE ARCHWAY */}
+      {/* BACKGROUND MUGHAL PALACE ARCHWAY IN EMERALD & GOLD */}
       <div className="fixed inset-0 pointer-events-none z-0">
         <Image
-          src="/images/backgrounds/barat-arch-backdrop.jpg"
-          alt="Royal Arch Palace with Red Roses"
+          src="/images/backgrounds/walima-arch-backdrop.jpg"
+          alt="Walima Royal Archway"
           fill
           priority
           className="object-cover object-top"
         />
-        <div className="absolute inset-0 bg-[#120205]/85" />
+        <div className="absolute inset-0 bg-[#02100c]/85" />
       </div>
 
       <FloatingPetals count={10} />
 
-      {/* MAIN CONTAINER */}
-      <main className="relative z-10 w-full min-h-screen flex flex-col items-center justify-start pt-20 sm:pt-24 pb-16 px-3 sm:px-6 md:px-8">
-        <div className="w-full max-w-4xl mx-auto my-auto">
-          <RoyalInvitationCard />
+      <main className="relative z-10 w-full min-h-screen flex flex-col items-center pt-20 sm:pt-24 pb-16 px-3 sm:px-6 md:px-8">
+        {/* CARD HERO SECTION IN ROYAL EMERALD THEME */}
+        <div className="relative w-full max-w-4xl mx-auto rounded-2xl sm:rounded-3xl border-2 border-[#D6B56D]/80 bg-[#041a13] text-[#FFF8EB] p-5 sm:p-10 md:p-14 overflow-hidden shadow-2xl">
+          {/* Corner Flourishes */}
+          <div className="absolute top-3 left-3 w-8 sm:w-12 h-8 sm:h-12 border-t-2 border-l-2 border-[#D6B56D]/80 rounded-tl-xl pointer-events-none" />
+          <div className="absolute top-3 right-3 w-8 sm:w-12 h-8 sm:h-12 border-t-2 border-r-2 border-[#D6B56D]/80 rounded-tr-xl pointer-events-none" />
+          <div className="absolute bottom-3 left-3 w-8 sm:w-12 h-8 sm:h-12 border-b-2 border-l-2 border-[#D6B56D]/80 rounded-bl-xl pointer-events-none" />
+          <div className="absolute bottom-3 right-3 w-8 sm:w-12 h-8 sm:h-12 border-b-2 border-r-2 border-[#D6B56D]/80 rounded-br-xl pointer-events-none" />
+
+          {/* Hanging Lanterns */}
+          <div className="absolute top-0 left-3 sm:left-6 pointer-events-none opacity-90 z-10">
+            <HangingLanternSVG className="w-8 sm:w-10 h-20 sm:h-28" />
+          </div>
+          <div className="absolute top-0 right-3 sm:right-6 pointer-events-none opacity-90 z-10">
+            <HangingLanternSVG className="w-8 sm:w-10 h-20 sm:h-28" />
+          </div>
+
+          {/* BISMILLAH */}
+          <div className="text-center pt-2 sm:pt-4 mb-3 sm:mb-5">
+            <BismillahArabic className="text-[#D6B56D]" />
+            <RoyalOrnamentDivider className="my-3 text-[#D6B56D]" />
+          </div>
+
+          {/* PARENTS & INVITATION CALL */}
+          <div className="text-center space-y-1 sm:space-y-2 mb-6 sm:mb-8">
+            <p className="font-sans text-[11px] sm:text-xs uppercase tracking-[0.25em] text-[#e0cfab] font-medium">
+              Together with their families
+            </p>
+
+            <div className="py-2 sm:py-4">
+              <h1 className="font-serif text-3xl sm:text-5xl md:text-6xl text-[#ffe4a0] tracking-wide font-normal italic">
+                {groom.fullName}{" "}
+                <span className="font-serif not-italic text-2xl sm:text-4xl text-[#D6B56D] mx-2">
+                  &amp;
+                </span>{" "}
+                {bride.fullName}
+              </h1>
+            </div>
+
+            <p className="font-serif text-sm sm:text-lg text-[#e8d7b5] italic tracking-wide">
+              Cordially invite you to celebrate the royal walima reception
+            </p>
+          </div>
+
+          {/* DEDICATED WALIMA CEREMONY HIGHLIGHT BOX */}
+          <div className="max-w-md mx-auto my-6 sm:my-8 rounded-2xl p-6 sm:p-8 border-2 border-[#D6B56D] bg-[#092b21] text-center relative overflow-hidden">
+            <div className="flex items-center justify-center gap-3 mb-2">
+              <WalimaClocheIcon className="w-10 h-10 sm:w-12 sm:h-12 text-[#D6B56D]" />
+              <h2 className="font-serif text-3xl sm:text-4xl text-[#ffe39f] font-normal italic tracking-wide">
+                The Walima
+              </h2>
+            </div>
+            <p className="font-serif text-sm sm:text-base text-[#e8d7b5] tracking-wide mt-2">
+              {event.dateDisplay}
+            </p>
+            <p className="font-serif text-sm sm:text-base text-[#D6B56D] tracking-wider mt-1 font-semibold">
+              {event.timeDisplay}
+            </p>
+            <div className="mt-3 px-4 py-1.5 rounded-full bg-[#D6B56D]/15 border border-[#D6B56D]/40 text-xs text-[#FFF8EB] inline-block font-sans">
+              Dress Code: {event.dressCode}
+            </div>
+          </div>
+
+          {/* VENUE & FOOTER OF CARD */}
+          <div className="text-center pt-2 sm:pt-4 space-y-2">
+            <p className="font-serif text-sm sm:text-base text-[#e8d7b5] italic">
+              Your presence will <span className="underline decoration-[#D6B56D] decoration-1 underline-offset-4">make our happiness complete</span>
+            </p>
+
+            <div className="flex items-center justify-center gap-3 pt-2">
+              <div className="w-8 sm:w-14 h-px bg-[#D6B56D]/60" />
+              <h3 className="font-serif text-xl sm:text-2xl text-[#ffe39f] italic">
+                {venueTitle}
+              </h3>
+              <div className="w-8 sm:w-14 h-px bg-[#D6B56D]/60" />
+            </div>
+
+            <p className="font-sans text-sm sm:text-base text-[#FFF8EB] font-medium tracking-wide">
+              {event.venue} — {event.hall}
+            </p>
+            <p className="font-sans text-xs sm:text-sm text-[#D6B56D]/80">
+              {event.address}, {event.city}, Pakistan
+            </p>
+
+            <RoyalOrnamentDivider className="my-3 text-[#D6B56D]" />
+
+            <p className="font-serif text-base sm:text-xl text-[#ffe39f] italic tracking-wider">
+              {awaitingPresenceText}
+            </p>
+          </div>
+
+          <div className="mt-6 pt-2">
+            <MosqueSkylineSVG className="text-[#D6B56D]/40" />
+          </div>
         </div>
 
         {/* QUICK ACTION BAR */}
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3 relative z-20">
           <a
-            href={barat.mapUrl}
+            href={event.mapUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="px-5 py-2.5 rounded-full bg-[#1e0409] border border-[#D6B56D]/60 text-xs uppercase font-sans font-semibold tracking-wider text-[#D6B56D] hover:bg-[#D6B56D] hover:text-[#180307] transition-colors flex items-center gap-2"
+            className="px-5 py-2.5 rounded-full bg-[#05261d] border border-[#D6B56D]/60 text-xs uppercase font-sans font-semibold tracking-wider text-[#D6B56D] hover:bg-[#D6B56D] hover:text-[#041a14] transition-colors flex items-center gap-2"
           >
             <MapPin className="w-3.5 h-3.5" />
             <span>Open Google Maps</span>
           </a>
 
           <button
-            onClick={() => downloadCalendarEvent("barat")}
+            onClick={() => downloadCalendarEvent("walima")}
             type="button"
-            className="px-5 py-2.5 rounded-full bg-[#1e0409] border border-[#D6B56D]/60 text-xs uppercase font-sans font-semibold tracking-wider text-[#D6B56D] hover:bg-[#D6B56D] hover:text-[#180307] transition-colors flex items-center gap-2"
+            className="px-5 py-2.5 rounded-full bg-[#05261d] border border-[#D6B56D]/60 text-xs uppercase font-sans font-semibold tracking-wider text-[#D6B56D] hover:bg-[#D6B56D] hover:text-[#041a14] transition-colors flex items-center gap-2"
           >
             <CalendarPlus className="w-3.5 h-3.5" />
-            <span>Save Dates to Calendar</span>
+            <span>Save to Calendar</span>
           </button>
 
           <button
             onClick={handleShare}
             type="button"
-            className="px-5 py-2.5 rounded-full bg-[#1e0409] border border-[#D6B56D]/60 text-xs uppercase font-sans font-semibold tracking-wider text-[#D6B56D] hover:bg-[#D6B56D] hover:text-[#180307] transition-colors flex items-center gap-2"
+            className="px-5 py-2.5 rounded-full bg-[#05261d] border border-[#D6B56D]/60 text-xs uppercase font-sans font-semibold tracking-wider text-[#D6B56D] hover:bg-[#D6B56D] hover:text-[#041a14] transition-colors flex items-center gap-2"
           >
             {copied ? <Check className="w-3.5 h-3.5 text-green-400" /> : <Share2 className="w-3.5 h-3.5" />}
             <span>{copied ? "Link Copied!" : "Share Invitation"}</span>
           </button>
         </div>
 
-        <div className="w-full max-w-4xl mt-12 grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div
-            onClick={(e) => handleNavigate(e, "/barat")}
-            onMouseEnter={() => prefetchPage("/barat")}
-            onTouchStart={() => prefetchPage("/barat")}
-            className="p-5 rounded-2xl bg-[#28060d] border border-[#D6B56D]/60 flex items-center justify-between hover:bg-[#380913] transition-colors cursor-pointer group"
-          >
-            <div>
+        {/* COUNTDOWN TO WALIMA */}
+        <div className="w-full max-w-4xl my-8">
+          <WeddingCountdown
+            targetDate={event.date}
+            title="COUNTDOWN TO THE WALIMA RECEPTION"
+            themeColor="#D6B56D"
+          />
+        </div>
 
-              <h3 className="font-serif text-xl sm:text-2xl text-[#ffe5a3]">
-                Full Barat Ceremony Invitation
-              </h3>
-              <p className="text-xs text-[#e8d7b5]/80 font-sans mt-0.5">
-                {barat.dateDisplay} • {barat.venue}
-              </p>
-            </div>
-            <ArrowRight className="w-5 h-5 text-[#D6B56D] group-hover:translate-x-1.5 transition-transform" />
-          </div>
-
-          <div
-            onClick={(e) => handleNavigate(e, "/walima")}
-            onMouseEnter={() => prefetchPage("/walima")}
-            onTouchStart={() => prefetchPage("/walima")}
-            className="p-5 rounded-2xl bg-[#092b21] border border-[#D6B56D]/60 flex items-center justify-between hover:bg-[#0e3b2e] transition-colors cursor-pointer group"
-          >
-            <div>
-
-              <h3 className="font-serif text-xl sm:text-2xl text-[#ffe5a3]">
-                Full Walima Reception Invitation
-              </h3>
-              <p className="text-xs text-[#e8d7b5]/80 font-sans mt-0.5">
-                {walima.dateDisplay} • {walima.venue}
-              </p>
-            </div>
-            <ArrowRight className="w-5 h-5 text-[#D6B56D] group-hover:translate-x-1.5 transition-transform" />
-          </div>
+        {/* VENUE & LOCATION MAP SECTION */}
+        <div id="venue" className="w-full max-w-4xl my-6">
+          <VenueSection eventKey="walima" event={event} />
         </div>
       </main>
+
+      {/* FOOTER */}
       <footer className="relative z-10 w-full py-8 px-4 text-center border-t border-[#D6B56D]/20 bg-black/60 text-xs text-[#D6B56D]/70 font-sans">
+        <p className="tracking-widest uppercase text-[11px] text-[#ffe4a0]">
+          {weddingConfig.monogram} • Royal Walima Reception
+        </p>
         <p className="text-[10px] text-[#FFF8EB]/50 mt-1">
-          Your presence is the only gift we need.
+          Pearl Continental Hotel Lahore, Pakistan
         </p>
       </footer>
     </div>

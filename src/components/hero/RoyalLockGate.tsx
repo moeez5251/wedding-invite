@@ -22,6 +22,10 @@ export function RoyalLockGate({
 }: RoyalLockGateProps) {
   const [isOpening, setIsOpening] = useState(false);
   const [alreadyUnlocked, setAlreadyUnlocked] = useState(false);
+  // hydrated = false until useEffect runs (client-side only)
+  // This prevents the flash: before we check sessionStorage, we show an
+  // opaque black screen so the invitation content is NEVER visible.
+  const [hydrated, setHydrated] = useState(false);
 
   // On mount, check sessionStorage — if already unlocked, skip the gate
   useEffect(() => {
@@ -29,10 +33,13 @@ export function RoyalLockGate({
       if (sessionStorage.getItem(UNLOCK_KEY) === "true") {
         setAlreadyUnlocked(true);
         onUnlock();
+        setHydrated(true);
+        return;
       }
     } catch {
       // sessionStorage may be unavailable in some contexts
     }
+    setHydrated(true);
   }, [onUnlock]);
 
   const handleUnlockClick = () => {
@@ -42,13 +49,23 @@ export function RoyalLockGate({
     } catch {
       // ignore
     }
+    // Wait for the full exit animation (700ms) before revealing content
     setTimeout(() => {
       onUnlock();
-    }, 500);
+    }, 650);
   };
 
-  // Hide if already unlocked (either via prop or sessionStorage)
-  if (isUnlocked || alreadyUnlocked) return null;
+  // If prop-driven unlock, hide gate immediately
+  if (isUnlocked) return null;
+
+  // Once hydrated and sessionStorage confirms unlocked, hide gate
+  if (hydrated && alreadyUnlocked) return null;
+
+  // Before hydration: render an opaque black screen to block any flash of
+  // the invitation content. This disappears instantly once hydrated.
+  if (!hydrated) {
+    return <div className="fixed inset-0 z-[9999] bg-black" />;
+  }
 
   const bgImage =
     eventTheme === "emerald"
@@ -57,7 +74,7 @@ export function RoyalLockGate({
 
   return (
     <div
-      className={`fixed inset-0 z-50 flex items-center justify-center overflow-hidden transition-all duration-700 ${
+      className={`fixed inset-0 z-[9999] flex items-center justify-center overflow-hidden transition-all duration-700 ${
         isOpening ? "opacity-0 scale-105 pointer-events-none" : "opacity-100 scale-100"
       }`}
     >

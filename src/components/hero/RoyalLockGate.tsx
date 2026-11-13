@@ -67,10 +67,7 @@ export function RoyalLockGate({
     return <div className="fixed inset-0 z-[9999] bg-black" />;
   }
 
-  const bgImage =
-    eventTheme === "emerald"
-      ? "/images/backgrounds/walima-arch-backdrop.jpg"
-      : "/images/backgrounds/barat-arch-backdrop.jpg";
+  const bgImage = "/images/backgrounds/walima-arch-backdrop.jpg";
 
   return (
     <div

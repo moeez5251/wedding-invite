@@ -6,15 +6,14 @@ import { CornerFiligree, JaliDivider } from "@/components/decorations/MughalOrna
 import { MapPin, Navigation, CalendarPlus, Clock } from "lucide-react";
 
 interface VenueSectionProps {
-  eventKey: "barat" | "walima";
+  eventKey: "walima";
   event: EventDetails;
 }
 
 export function VenueSection({ eventKey, event }: VenueSectionProps) {
-  const isBarat = eventKey === "barat";
-  const themeBg = isBarat ? "bg-[#701E32]/5" : "bg-[#123D32]/5";
-  const accentBorder = isBarat ? "border-[#701E32]/30" : "border-[#123D32]/30";
-  const tagBg = isBarat ? "bg-[#701E32] text-[#FFF8EB]" : "bg-[#123D32] text-[#FFF8EB]";
+  const themeBg = "bg-[#123D32]/5";
+  const accentBorder = "border-[#123D32]/30";
+  const tagBg = "bg-[#123D32] text-[#FFF8EB]";
 
   return (
     <section className={`w-full py-16 px-4 sm:px-6 md:px-8 ${themeBg} relative overflow-hidden`}>
@@ -72,17 +71,7 @@ export function VenueSection({ eventKey, event }: VenueSectionProps) {
                     <p className="text-xs text-[#717975]">{event.hijriDate}</p>
                   </div>
                 </div>
-
-                <div className="flex items-start gap-3">
-                  <div className="w-5 h-5 flex items-center justify-center shrink-0 mt-0.5">
-                    <span className="w-2 h-2 rounded-full bg-[#B89555]" />
-                  </div>
-                  <div>
-                    <p className="text-xs font-sans font-medium text-[#745B1C]">
-                      Dress Code: {event.dressCode}
-                    </p>
-                  </div>
-                </div>
+             
               </div>
 
               {/* Action Buttons */}
@@ -106,15 +95,6 @@ export function VenueSection({ eventKey, event }: VenueSectionProps) {
                   <Navigation className="w-4 h-4 text-[#B89555]" />
                   Get Directions
                 </a>
-
-                <button
-                  onClick={() => downloadCalendarEvent(eventKey)}
-                  type="button"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#701E32] text-[#FFF8EB] text-xs font-semibold uppercase tracking-wider hover:bg-[#8e2840] transition-all shadow-md"
-                >
-                  <CalendarPlus className="w-4 h-4 text-[#D6B56D]" />
-                  Add to Calendar
-                </button>
               </div>
             </div>
 

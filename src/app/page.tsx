@@ -119,9 +119,7 @@ export default function WalimaHomePage() {
             <p className="font-serif text-sm sm:text-base text-[#D6B56D] tracking-wider mt-1 font-semibold">
               {event.timeDisplay}
             </p>
-            <div className="mt-3 px-4 py-1.5 rounded-full bg-[#D6B56D]/15 border border-[#D6B56D]/40 text-xs text-[#FFF8EB] inline-block font-sans">
-              Dress Code: {event.dressCode}
-            </div>
+           
           </div>
 
           {/* VENUE & FOOTER OF CARD */}
@@ -168,16 +166,7 @@ export default function WalimaHomePage() {
             <MapPin className="w-3.5 h-3.5" />
             <span>Open Google Maps</span>
           </a>
-
-          <button
-            onClick={() => downloadCalendarEvent("walima")}
-            type="button"
-            className="px-5 py-2.5 rounded-full bg-[#05261d] border border-[#D6B56D]/60 text-xs uppercase font-sans font-semibold tracking-wider text-[#D6B56D] hover:bg-[#D6B56D] hover:text-[#041a14] transition-colors flex items-center gap-2"
-          >
-            <CalendarPlus className="w-3.5 h-3.5" />
-            <span>Save to Calendar</span>
-          </button>
-
+        
           <button
             onClick={handleShare}
             type="button"

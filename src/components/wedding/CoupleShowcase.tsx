@@ -4,27 +4,14 @@ import Image from "next/image";
 import { CornerFiligree, JaliDivider } from "@/components/decorations/MughalOrnaments";
 
 interface CoupleShowcaseProps {
-  eventKey: "barat" | "walima";
+  eventKey: "walima";
 }
 
 export function CoupleShowcase({ eventKey }: CoupleShowcaseProps) {
-  const isBarat = eventKey === "barat";
-
-  const brideImage = isBarat
-    ? "/images/bride/bride-barat.jpg"
-    : "/images/bride/bride-walima.jpg";
-
-  const groomImage = isBarat
-    ? "/images/groom/groom-barat.jpg"
-    : "/images/groom/groom-walima.jpg";
-
-  const brideTag = isBarat
-    ? "Crimson Zardozi Lehenga & Kundan Matha Patti"
-    : "Champagne Silver Gota Peshwas & Pearls";
-
-  const groomTag = isBarat
-    ? "Ivory Raw Silk Sherwani & Kullah Turban"
-    : "Imperial Emerald Velvet Prince Coat";
+  const brideImage = "/images/bride/bride-walima.jpg";
+  const groomImage = "/images/groom/groom-walima.jpg";
+  const brideTag = "Champagne Silver Gota Peshwas & Pearls";
+  const groomTag = "Imperial Emerald Velvet Prince Coat";
 
   return (
     <section className="w-full py-10 sm:py-16 px-3 sm:px-6 md:px-8 relative overflow-hidden">
@@ -34,7 +21,7 @@ export function CoupleShowcase({ eventKey }: CoupleShowcaseProps) {
             The Royal Ensemble
           </span>
           <h2 className="font-serif text-2xl sm:text-4xl md:text-5xl text-[#123D32] tracking-wide">
-            {isBarat ? "Barat Bridal & Groom Portraits" : "Walima Bride & Groom Showcase"}
+            Walima Bride &amp; Groom Showcase
           </h2>
           <p className="font-cormorant italic text-sm sm:text-lg md:text-xl text-[#745B1C] max-w-xl mx-auto mt-1 sm:mt-2 px-2">
             Exquisite 2D vector wedding stationery illustrations capturing royal Pakistani heritage

@@ -580,13 +580,11 @@ export function PageTransitionProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     try {
       router.prefetch("/");
-      router.prefetch("/barat");
       router.prefetch("/walima");
     } catch {}
 
     if (typeof window !== "undefined") {
       const bgImages = [
-        "/images/backgrounds/barat-arch-backdrop.jpg",
         "/images/backgrounds/walima-arch-backdrop.jpg",
       ];
       bgImages.forEach((src) => {
@@ -663,12 +661,9 @@ export function PageTransitionProvider({ children }: { children: ReactNode }) {
 
       const isMobile = window.innerWidth < 640;
       const isWalima = targetUrl.includes("walima");
-      const isBarat = targetUrl.includes("barat");
       const targetThemeEmerald = isWalima;
       const targetLabelText = isWalima
         ? "The Walima Ceremony"
-        : isBarat
-        ? "The Royal Barat"
         : "Royal Wedding Suite";
 
       const overlay = document.createElement("div");

@@ -1,6 +1,6 @@
 import { weddingConfig } from "@/config/wedding";
 
-export function generateICS(eventKey: "barat" | "walima"): string {
+export function generateICS(eventKey: "walima"): string {
   const event = weddingConfig.events[eventKey];
   const startTime = new Date(event.date);
   // Add 4 hours for end time
@@ -25,7 +25,6 @@ export function generateICS(eventKey: "barat" | "walima"): string {
     `DTSTART:${formatICSDate(startTime)}`,
     `DTEND:${formatICSDate(endTime)}`,
     `SUMMARY:${weddingConfig.bride.name} & ${weddingConfig.groom.name} — ${event.title}`,
-    `DESCRIPTION:${event.subTitle}. ${event.tagline} Dress code: ${event.dressCode}`,
     `LOCATION:${event.hall}, ${event.venue}, ${event.address}, ${event.city}`,
     "STATUS:CONFIRMED",
     "END:VEVENT",
@@ -35,7 +34,7 @@ export function generateICS(eventKey: "barat" | "walima"): string {
   return icsLines.join("\r\n");
 }
 
-export function downloadCalendarEvent(eventKey: "barat" | "walima") {
+export function downloadCalendarEvent(eventKey: "walima") {
   const icsData = generateICS(eventKey);
   const blob = new Blob([icsData], { type: "text/calendar;charset=utf-8" });
   const url = window.URL.createObjectURL(blob);

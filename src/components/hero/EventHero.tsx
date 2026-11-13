@@ -7,19 +7,14 @@ import { MughalArchFrame, CornerFiligree, JaliDivider, FloatingPetals } from "@/
 import { ChevronDown, Calendar, MapPin } from "lucide-react";
 
 interface EventHeroProps {
-  eventKey: "barat" | "walima";
+  eventKey: "walima";
   event: EventDetails;
 }
 
 export function EventHero({ eventKey, event }: EventHeroProps) {
-  const isBarat = eventKey === "barat";
-  const coupleVector = isBarat
-    ? "/images/couple/couple-barat.jpg"
-    : "/images/couple/couple-walima.jpg";
+  const coupleVector = "/images/couple/couple-walima.jpg";
 
-  const themeGradient = isBarat
-    ? "from-[#490017] via-[#701E32] to-[#123D32]"
-    : "from-[#00261E] via-[#123D32] to-[#0A1F19]";
+  const themeGradient = "from-[#00261E] via-[#123D32] to-[#0A1F19]";
 
   return (
     <section className={`relative w-full flex flex-col items-center justify-center pt-16 pb-6 md:pt-24 md:pb-14 px-3 sm:px-6 md:px-8 bg-gradient-to-b ${themeGradient} text-[#FFF8EB] overflow-hidden`}>
@@ -62,9 +57,7 @@ export function EventHero({ eventKey, event }: EventHeroProps) {
 
             {/* Event Prominent Badge */}
             <div className="inline-block mb-2 sm:mb-4">
-              <span className={`px-3.5 sm:px-5 py-0.5 sm:py-1 rounded-full text-[9px] sm:text-[11px] font-sans font-bold uppercase tracking-[0.18em] shadow-sm border border-[#D6B56D] ${
-                isBarat ? "bg-[#701E32] text-[#FFF8EB]" : "bg-[#123D32] text-[#FFF8EB]"
-              }`}>
+              <span className={`px-3.5 sm:px-5 py-0.5 sm:py-1 rounded-full text-[9px] sm:text-[11px] font-sans font-bold uppercase tracking-[0.18em] shadow-sm border border-[#D6B56D] bg-[#123D32] text-[#FFF8EB]`}>
                 {event.title}
               </span>
             </div>
@@ -157,10 +150,10 @@ export function EventHero({ eventKey, event }: EventHeroProps) {
               </a>
 
               <Link
-                href={isBarat ? "/walima" : "/barat"}
+                href="/"
                 className="px-4 py-2 sm:py-2.5 rounded-full bg-[#FAF5EB] text-[#123D32] hover:bg-[#D6B56D]/20 border border-[#D6B56D] text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.14em] transition-all shadow-xs font-sans text-center"
               >
-                {isBarat ? "Go to Walima Page →" : "Go to Barat Page →"}
+                Back to Invitation →
               </Link>
             </div>
 

@@ -6,7 +6,7 @@ import { CornerFiligree, JaliDivider } from "@/components/decorations/MughalOrna
 import { CheckCircle2, Send, Loader2 } from "lucide-react";
 
 interface RSVPSectionProps {
-  eventKey: "barat" | "walima";
+  eventKey: "walima";
   eventTitle: string;
 }
 
@@ -22,7 +22,7 @@ export function RSVPSection({ eventKey, eventTitle }: RSVPSectionProps) {
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
 
-  const isBarat = eventKey === "barat";
+  const isBarat = false;
 
   const validate = () => {
     const errs: Record<string, string> = {};

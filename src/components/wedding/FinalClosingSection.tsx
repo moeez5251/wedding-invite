@@ -1,21 +1,14 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { CornerFiligree, JaliDivider } from "@/components/decorations/MughalOrnaments";
-import { ArrowRight } from "lucide-react";
 
 interface FinalClosingProps {
-  currentEvent: "barat" | "walima";
+  currentEvent: "walima";
 }
 
 export function FinalClosingSection({ currentEvent }: FinalClosingProps) {
-  const isBarat = currentEvent === "barat";
-  const nextEventKey = isBarat ? "walima" : "barat";
-  const nextEventTitle = isBarat ? "EXPLORE THE WALIMA CELEBRATION" : "EXPLORE THE ROYAL BARAT";
-  const coupleImage = isBarat
-    ? "/images/couple/couple-barat.jpg"
-    : "/images/couple/couple-walima.jpg";
+  const coupleImage = "/images/couple/couple-walima.jpg";
 
   return (
     <section className="w-full py-20 px-4 sm:px-6 md:px-8 bg-gradient-to-b from-transparent via-[#D6B56D]/10 to-[#123D32]/10 relative overflow-hidden text-center">
@@ -31,12 +24,10 @@ export function FinalClosingSection({ currentEvent }: FinalClosingProps) {
             Heirloom Stationery Suite
           </span>
           <h2 className="font-serif text-3xl sm:text-5xl text-[#123D32] tracking-wide mb-3">
-            {isBarat
-              ? "WE LOOK FORWARD TO CELEBRATING WITH YOU"
-              : "YOUR PRESENCE IS OUR GREATEST BLESSING"}
+            YOUR PRESENCE IS OUR GREATEST BLESSING
           </h2>
           <p className="font-cormorant italic text-xl sm:text-2xl text-[#701E32] max-w-xl mx-auto">
-            Ayesha &amp; Muhammad
+            Talha &amp; Shaha
           </p>
 
           <JaliDivider />
@@ -46,7 +37,7 @@ export function FinalClosingSection({ currentEvent }: FinalClosingProps) {
             <div className="relative w-full aspect-[4/5] rounded-xl overflow-hidden bg-[#FAF5EB]">
               <Image
                 src={coupleImage}
-                alt={`${isBarat ? "Barat" : "Walima"} Couple Illustration`}
+                alt="Walima Couple Illustration"
                 fill
                 className="object-contain p-2 group-hover:scale-105 transition-transform duration-500"
                 sizes="(max-width: 640px) 100vw, 400px"
@@ -54,25 +45,14 @@ export function FinalClosingSection({ currentEvent }: FinalClosingProps) {
             </div>
             <div className="mt-3 text-center">
               <span className="text-[10px] uppercase font-sans font-semibold tracking-[0.25em] text-[#B89555]">
-                {isBarat ? "Imperial Barat Couple" : "Regal Walima Couple"}
+                Regal Walima Couple
               </span>
             </div>
           </div>
 
-          <p className="font-cormorant italic text-[#745B1C] max-w-lg mx-auto text-base sm:text-lg mb-8">
-            Please turn the page to discover the complementary celebrations of our wedding.
+          <p className="font-cormorant italic text-[#745B1C] max-w-lg mx-auto text-base sm:text-lg">
+            We eagerly await your gracious presence at our Walima Reception.
           </p>
-
-          {/* Smooth navigation transition to the other event page */}
-          <div className="flex justify-center">
-            <Link
-              href={`/${nextEventKey}`}
-              className="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-[#123D32] text-[#FFF8EB] hover:bg-[#701E32] text-xs font-sans font-semibold uppercase tracking-[0.2em] transition-all shadow-xl hover:shadow-2xl hover:-translate-y-1 group"
-            >
-              <span>{nextEventTitle}</span>
-              <ArrowRight className="w-4 h-4 text-[#D6B56D] group-hover:translate-x-1 transition-transform" />
-            </Link>
-          </div>
         </div>
       </div>
     </section>

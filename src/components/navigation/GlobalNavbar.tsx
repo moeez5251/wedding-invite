@@ -86,12 +86,6 @@ export function GlobalNavbar() {
               </a>
             );
           })}
-          <a
-            href="#rsvp"
-            className="ml-2 px-4 py-1.5 rounded-full bg-[#701E32] text-[#FFF8EB] text-xs font-semibold tracking-[0.2em] uppercase hover:bg-[#8e2840] border border-[#D6B56D]/40 transition-colors"
-          >
-            RSVP
-          </a>
         </nav>
 
         {/* Event Quick Switcher */}
@@ -149,13 +143,6 @@ export function GlobalNavbar() {
               </a>
             );
           })}
-          <a
-            href="#rsvp"
-            onClick={() => setMobileMenuOpen(false)}
-            className="py-2.5 text-center rounded-xl bg-[#701E32] text-[#FFF8EB] text-xs font-semibold tracking-widest uppercase border border-[#D6B56D]/50"
-          >
-            CONFIRM ATTENDANCE (RSVP)
-          </a>
         </div>
       )}
     </header>

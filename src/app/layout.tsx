@@ -24,16 +24,64 @@ const poppins = Poppins({
   display: "swap",
 });
 
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "https://wedding-invitation-talha-shaha.vercel.app");
+
 export const metadata: Metadata = {
-  title: "Ayesha & Muhammad | Royal Pakistani Wedding Invitation (Barat & Walima)",
-  description: "Official royal wedding invitation for Ayesha Khan & Muhammad Ahmed. Celebrating Barat on Friday, 11 Dec 2026 and Walima on Sunday, 13 Dec 2026 at Pearl Continental Lahore.",
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: "Talha & Shaha | Royal Pakistani Wedding Invitation (Barat & Walima)",
+    template: "%s | Talha & Shaha Wedding",
+  },
+  description:
+    "Together with their families, Talha Ilyas & Shaha Hamid cordially invite you to celebrate their wedding. Barat: Friday, 11th Dec 2026 | Walima: Sunday, 13th Dec 2026 at Pearl Continental Hotel Lahore, Pakistan.",
+  applicationName: "Talha & Shaha Wedding Invitation",
+  keywords: [
+    "Talha and Shaha Wedding",
+    "Talha Ilyas",
+    "Shaha Hamid",
+    "Pakistani Wedding Invitation",
+    "Barat and Walima",
+    "Pearl Continental Lahore",
+    "Royal Wedding",
+  ],
+  authors: [{ name: "Talha Ilyas & Shaha Hamid" }],
+  creator: "Talha Ilyas",
   icons: {
     icon: "/favicon.ico",
+    shortcut: "/favicon.ico",
+    apple: "/favicon.ico",
   },
   openGraph: {
-    title: "Ayesha & Muhammad — Imperial Pakistani Wedding Suite",
-    description: "Join us in celebrating the Barat & Walima of Ayesha Khan & Muhammad Ahmed in Lahore, Pakistan.",
-    images: ["/favicon.ico"],
+    type: "website",
+    locale: "en_US",
+    url: "/",
+    siteName: "Talha & Shaha Wedding Invitation",
+    title: "Talha & Shaha — Royal Pakistani Wedding Invitation (Barat & Walima)",
+    description:
+      "Together with their families, Talha Ilyas & Shaha Hamid cordially invite you to celebrate their wedding. Barat: Friday, 11th Dec 2026 | Walima: Sunday, 13th Dec 2026 at Pearl Continental Hotel Lahore, Pakistan.",
+    images: [
+      {
+        url: "/images/og/og-main.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Talha & Shaha Royal Pakistani Wedding Invitation — Barat & Walima at Pearl Continental Hotel Lahore",
+        type: "image/jpeg",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Talha & Shaha — Royal Pakistani Wedding Invitation",
+    description:
+      "Together with their families, Talha Ilyas & Shaha Hamid cordially invite you to celebrate their wedding. Barat: Friday, 11th Dec 2026 | Walima: Sunday, 13th Dec 2026 at Pearl Continental Hotel Lahore.",
+    images: [
+      {
+        url: "/images/og/og-main.jpg",
+        alt: "Talha & Shaha Wedding Invitation",
+      },
+    ],
   },
 };
 

@@ -13,7 +13,6 @@ import {
 } from "@/components/decorations/RoyalCardElements";
 import { WeddingCountdown } from "@/components/countdown/WeddingCountdown";
 import { VenueSection } from "@/components/venue/VenueSection";
-import { RSVPSection } from "@/components/rsvp/RSVPSection";
 import { FloatingPetals } from "@/components/decorations/MughalOrnaments";
 import { useDiagonalTransition } from "@/components/transitions/DiagonalSplitTransition";
 import { ArrowRight } from "lucide-react";
@@ -161,11 +160,6 @@ export default function BaratPage() {
         {/* VENUE & LOCATION MAP SECTION */}
         <div className="w-full max-w-4xl my-6">
           <VenueSection eventKey="barat" event={event} />
-        </div>
-
-        {/* RSVP FORM */}
-        <div className="w-full max-w-4xl my-6">
-          <RSVPSection eventKey="barat" eventTitle="The Barat Ceremony" />
         </div>
 
         {/* SEAMLESS DIAGONAL SPLIT TRANSITION TO WALIMA PAGE */}

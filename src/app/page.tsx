@@ -108,7 +108,7 @@ export default function HomePage() {
             <div>
 
               <h3 className="font-serif text-xl sm:text-2xl text-[#ffe5a3]">
-                Full Barat Invitation &amp; RSVP
+                Full Barat Ceremony Invitation
               </h3>
               <p className="text-xs text-[#e8d7b5]/80 font-sans mt-0.5">
                 {barat.dateDisplay} • {barat.venue}
@@ -126,7 +126,7 @@ export default function HomePage() {
             <div>
 
               <h3 className="font-serif text-xl sm:text-2xl text-[#ffe5a3]">
-                Full Walima Invitation &amp; RSVP
+                Full Walima Reception Invitation
               </h3>
               <p className="text-xs text-[#e8d7b5]/80 font-sans mt-0.5">
                 {walima.dateDisplay} • {walima.venue}

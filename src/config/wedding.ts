@@ -52,16 +52,16 @@ export interface WeddingConfig {
 export const weddingConfig: WeddingConfig = {
   bismillah: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
   bismillahTranslation: "In the name of Allah, the Most Gracious, the Most Merciful",
-  monogram: "A & M",
+  monogram: "T & S",
   bride: {
-    name: "Ayesha",
-    fullName: "Ayesha Khan",
-    parents: "Mr. & Mrs. Tariq Khan",
+    name: "Shaha",
+    fullName: "Shaha Hamid",
+    parents: "Mr. & Mrs. Hamid",
   },
   groom: {
-    name: "Muhammad",
-    fullName: "Muhammad Ahmed",
-    parents: "Mr. & Mrs. Salman Ahmed",
+    name: "Talha",
+    fullName: "Talha Ilyas",
+    parents: "Mr. & Mrs. Ilyas",
   },
   venueTitle: "Venue",
   venueName: "Pearl Continental Hotel",
@@ -114,7 +114,7 @@ export const weddingConfig: WeddingConfig = {
       dressCode: "Imperial Evening Formal (Deep Emerald & Champagne)",
       iconType: "cloche",
       theme: {
-        primary: "#06231b", // Deep royal emerald
+        primary: "#06231b", 
         secondary: "#D6B56D",
         cardBg: "rgba(4, 25, 20, 0.88)",
         border: "#C59B4E",

@@ -24,7 +24,7 @@ export default function HomePage() {
         title: "Wedding of Ayesha & Muhammad",
         text: "You are cordially invited to celebrate the Barat & Walima of Ayesha & Muhammad in Lahore.",
         url: window.location.href,
-      }).catch(() => {});
+      }).catch(() => { });
     } else {
       navigator.clipboard.writeText(window.location.href);
       setCopied(true);
@@ -98,7 +98,6 @@ export default function HomePage() {
           </button>
         </div>
 
-        {/* EXPLORE INDEPENDENT PAGES BANNER WITH DIAGONAL SPLIT TRANSITION */}
         <div className="w-full max-w-4xl mt-12 grid grid-cols-1 md:grid-cols-2 gap-4">
           <div
             onClick={(e) => handleNavigate(e, "/barat")}
@@ -107,9 +106,7 @@ export default function HomePage() {
             className="p-5 rounded-2xl bg-[#28060d] border border-[#D6B56D]/60 flex items-center justify-between hover:bg-[#380913] transition-colors cursor-pointer group"
           >
             <div>
-              <span className="text-[10px] font-sans uppercase font-bold tracking-widest text-[#D6B56D]">
-                Independent Page
-              </span>
+
               <h3 className="font-serif text-xl sm:text-2xl text-[#ffe5a3]">
                 Full Barat Invitation &amp; RSVP
               </h3>
@@ -127,9 +124,7 @@ export default function HomePage() {
             className="p-5 rounded-2xl bg-[#092b21] border border-[#D6B56D]/60 flex items-center justify-between hover:bg-[#0e3b2e] transition-colors cursor-pointer group"
           >
             <div>
-              <span className="text-[10px] font-sans uppercase font-bold tracking-widest text-[#D6B56D]">
-                Independent Page
-              </span>
+
               <h3 className="font-serif text-xl sm:text-2xl text-[#ffe5a3]">
                 Full Walima Invitation &amp; RSVP
               </h3>
@@ -141,14 +136,9 @@ export default function HomePage() {
           </div>
         </div>
       </main>
-
-      {/* FOOTER */}
       <footer className="relative z-10 w-full py-8 px-4 text-center border-t border-[#D6B56D]/20 bg-black/60 text-xs text-[#D6B56D]/70 font-sans">
-        <p className="tracking-widest uppercase text-[11px] text-[#ffe4a0]">
-          {weddingConfig.monogram} • Imperial Pakistani Wedding Suite
-        </p>
         <p className="text-[10px] text-[#FFF8EB]/50 mt-1">
-          Pearl Continental Hotel Lahore, Pakistan
+          Your presence is the only gift we need.
         </p>
       </footer>
     </div>

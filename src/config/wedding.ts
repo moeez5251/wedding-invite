@@ -9,7 +9,6 @@ export interface EventDetails {
   timeDisplay: string;
   day: string;
   venue: string;
-  hall: string;
   address: string;
   city: string;
   country: string;
@@ -64,7 +63,7 @@ export const weddingConfig: WeddingConfig = {
   },
   venueTitle: "Venue",
   venueName: "Aljannat palace event complex",
-  venueAddress: "Raiwind Road, Lahore, Pakistan",
+  venueAddress: "Lahore - Kasur Road",
   awaitingPresenceText: "Awaiting your gracious presence",
   events: {
     walima: {
@@ -78,8 +77,7 @@ export const weddingConfig: WeddingConfig = {
       timeDisplay: "at 6:00 PM",
       day: "Sunday",
       venue: "Aljannat palace event complex",
-      hall: "Aljannat palace event complex",
-      address: "Raiwind Road, Lahore, Pakistan",
+      address: "Lahore - Kasur Road",
       city: "Lahore",
       country: "Pakistan",
       mapUrl: "https://www.google.com/maps/place/Aljannat+palace+event+complex/@31.4713774,74.1664686,11z/data=!4m6!3m5!1s0x3919a90038b9b441:0xc282bdf849f77c8b!8m2!3d31.3278936!4d74.3863158!16s%2Fg%2F11nvfsvnnf?entry=ttu&g_ep=EgoyMDI2MTExMC4wIKXMDSoASAFQAw%3D%3D",

@@ -25,7 +25,7 @@ export function generateICS(eventKey: "walima"): string {
     `DTSTART:${formatICSDate(startTime)}`,
     `DTEND:${formatICSDate(endTime)}`,
     `SUMMARY:${weddingConfig.bride.name} & ${weddingConfig.groom.name} — ${event.title}`,
-    `LOCATION:${event.hall}, ${event.venue}, ${event.address}, ${event.city}`,
+    `LOCATION: ${event.venue}, ${event.address}, ${event.city}`,
     "STATUS:CONFIRMED",
     "END:VEVENT",
     "END:VCALENDAR",

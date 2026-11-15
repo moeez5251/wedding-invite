@@ -137,7 +137,7 @@ export default function WalimaHomePage() {
             </div>
 
             <p className="font-sans text-sm sm:text-base text-[#FFF8EB] font-medium tracking-wide">
-              {event.venue} — {event.hall}
+              {event.venue}
             </p>
             <p className="font-sans text-xs sm:text-sm text-[#D6B56D]/80">
               {event.address}, {event.city}, Pakistan

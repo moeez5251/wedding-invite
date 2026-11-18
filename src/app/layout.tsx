@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     template: "%s | Talha & Shaha Wedding",
   },
   description:
-    "Together with their families, Talha Ilyas & Shaha Hamid cordially invite you to celebrate their wedding. Barat: Friday, 11th Dec 2026 | Walima: Sunday, 13th Dec 2026 at Pearl Continental Hotel Lahore, Pakistan.",
+    "Together with their families, Talha Ilyas & Shaha Hamid cordially invite you to celebrate their wedding. Barat: Saturday, 12th Dec 2026 (12:00 PM to 4:00 PM) | Walima: Sunday, 13th Dec 2026 (6:00 PM).",
   applicationName: "Talha & Shaha Wedding Invitation",
   keywords: [
     "Talha and Shaha Wedding",
@@ -60,7 +60,7 @@ export const metadata: Metadata = {
     siteName: "Talha & Shaha Wedding Invitation",
     title: "Talha & Shaha — Royal Pakistani Wedding Invitation (Barat & Walima)",
     description:
-      "Together with their families, Talha Ilyas & Shaha Hamid cordially invite you to celebrate their wedding. Barat: Friday, 11th Dec 2026 | Walima: Sunday, 13th Dec 2026 at Pearl Continental Hotel Lahore, Pakistan.",
+      "Together with their families, Talha Ilyas & Shaha Hamid cordially invite you to celebrate their wedding. Barat: Saturday, 12th Dec 2026 (12:00 PM to 4:00 PM) | Walima: Sunday, 13th Dec 2026 (6:00 PM).",
     images: [
       {
         url: "/images/og/og-main.jpg",

@@ -9,13 +9,13 @@ export interface EventDetails {
   timeDisplay: string;
   day: string;
   venue: string;
-  hall: string;
+  hall?: string;
   address: string;
   city: string;
   country: string;
   mapUrl: string;
   directionsUrl: string;
-  dressCode: string;
+  dressCode?: string;
   iconType: "horse" | "cloche";
   theme: {
     primary: string; 
@@ -64,28 +64,28 @@ export const weddingConfig: WeddingConfig = {
     parents: "Mr. & Mrs. Ilyas",
   },
   venueTitle: "Venue",
-  venueName: "Pearl Continental Hotel",
-  venueAddress: "Mall Road, Lahore, Pakistan",
+  venueName: "Aljannat palace event complex",
+  venueAddress: "Lahore - Kasur Road",
   awaitingPresenceText: "Awaiting your gracious presence",
   events: {
     barat: {
       title: "Barat",
       subTitle: "Royal Barat Procession & Rukhsati",
       tagline: "Your presence will make our happiness complete",
-      date: "2026-12-11T19:00:00+05:00",
-      dateDisplay: "Friday, 11th December 2026",
-      hijriDate: "2nd Jumada al-Thani 1448 AH",
-      time: "19:00",
-      timeDisplay: "at 7:00 PM",
-      day: "Friday",
-      venue: "Pearl Continental Hotel",
-      hall: "Grand Crystal Ballroom",
-      address: "Mall Road",
+      date: "2026-12-12T12:00:00+05:00",
+      dateDisplay: "Saturday, 12th December 2026",
+      hijriDate: "3rd Jumada al-Thani 1448 AH",
+      time: "12:00",
+      timeDisplay: "12:00 PM to 4:00 PM",
+      day: "Saturday",
+      venue: "",
+      hall: "",
+      address: "",
       city: "Lahore",
       country: "Pakistan",
-      mapUrl: "https://maps.google.com/?q=Pearl+Continental+Hotel+Mall+Road+Lahore",
-      directionsUrl: "https://www.google.com/maps/dir/?api=1&destination=Pearl+Continental+Hotel+Mall+Road+Lahore",
-      dressCode: "Traditional Royal Formal (Deep Crimson & Antique Gold)",
+      mapUrl: "",
+      directionsUrl: "",
+      dressCode: "",
       iconType: "horse",
       theme: {
         primary: "#420c18", // Deep royal burgundy
@@ -101,16 +101,16 @@ export const weddingConfig: WeddingConfig = {
       date: "2026-12-13T20:00:00+05:00",
       dateDisplay: "Sunday, 13th December 2026",
       hijriDate: "4th Jumada al-Thani 1448 AH",
-      time: "20:00",
-      timeDisplay: "at 8:00 PM",
+      time: "18:00",
+      timeDisplay: "at 6:00 PM",
       day: "Sunday",
-      venue: "Pearl Continental Hotel",
-      hall: "Emerald Royale Marquee",
-      address: "Mall Road",
+      venue: "Aljannat palace event complex",
+      hall: "",
+      address: "Lahore - Kasur Road",
       city: "Lahore",
       country: "Pakistan",
-      mapUrl: "https://maps.google.com/?q=Pearl+Continental+Hotel+Mall+Road+Lahore",
-      directionsUrl: "https://www.google.com/maps/dir/?api=1&destination=Pearl+Continental+Hotel+Mall+Road+Lahore",
+      mapUrl: "https://www.google.com/maps/place/Aljannat+palace+event+complex/@31.4713774,74.1664686,11z/data=!4m6!3m5!1s0x3919a90038b9b441:0xc282bdf849f77c8b!8m2!3d31.3278936!4d74.3863158!16s%2Fg%2F11nvfsvnnf?entry=ttu&g_ep=EgoyMDI2MTExMC4wIKXMDSoASAFQAw%3D%3D",
+      directionsUrl: "https://maps.app.goo.gl/u5ULTCgnoTP6EJz67",
       dressCode: "Imperial Evening Formal (Deep Emerald & Champagne)",
       iconType: "cloche",
       theme: {

@@ -47,9 +47,11 @@ export function VenueSection({ eventKey, event }: VenueSectionProps) {
                 <h3 className="font-serif text-2xl sm:text-3xl font-bold text-[#123D32] mt-1">
                   {event.venue}
                 </h3>
-                <p className="font-serif text-lg text-[#701E32] font-semibold mt-1">
-                  {event.hall}
-                </p>
+                {event.hall && (
+                  <p className="font-serif text-lg text-[#701E32] font-semibold mt-1">
+                    {event.hall}
+                  </p>
+                )}
               </div>
 
               <div className="space-y-3 border-y border-[#D6B56D]/30 py-4">
@@ -73,16 +75,18 @@ export function VenueSection({ eventKey, event }: VenueSectionProps) {
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3">
-                  <div className="w-5 h-5 flex items-center justify-center shrink-0 mt-0.5">
-                    <span className="w-2 h-2 rounded-full bg-[#B89555]" />
+                {event.dressCode && (
+                  <div className="flex items-start gap-3">
+                    <div className="w-5 h-5 flex items-center justify-center shrink-0 mt-0.5">
+                      <span className="w-2 h-2 rounded-full bg-[#B89555]" />
+                    </div>
+                    <div>
+                      <p className="text-xs font-sans font-medium text-[#745B1C]">
+                        Dress Code: {event.dressCode}
+                      </p>
+                    </div>
                   </div>
-                  <div>
-                    <p className="text-xs font-sans font-medium text-[#745B1C]">
-                      Dress Code: {event.dressCode}
-                    </p>
-                  </div>
-                </div>
+                )}
               </div>
 
               {/* Action Buttons */}

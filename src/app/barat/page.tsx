@@ -12,16 +12,30 @@ import {
   MosqueSkylineSVG,
 } from "@/components/decorations/RoyalCardElements";
 import { WeddingCountdown } from "@/components/countdown/WeddingCountdown";
-import { VenueSection } from "@/components/venue/VenueSection";
 import { FloatingPetals } from "@/components/decorations/MughalOrnaments";
 import { useDiagonalTransition } from "@/components/transitions/DiagonalSplitTransition";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Share2, Check } from "lucide-react";
 
 export default function BaratPage() {
   const [isUnlocked, setIsUnlocked] = useState(false);
+  const [copied, setCopied] = useState(false);
   const event = weddingConfig.events.barat;
-  const { bride, groom, venueTitle, awaitingPresenceText } = weddingConfig;
+  const { bride, groom, awaitingPresenceText } = weddingConfig;
   const { navigateWithDiagonalSplit, prefetchPage } = useDiagonalTransition();
+
+  const handleShare = () => {
+    if (navigator.share) {
+      navigator.share({
+        title: `Barat Ceremony of ${groom.name} & ${bride.name}`,
+        text: `You are cordially invited to celebrate the Royal Barat Ceremony of ${groom.fullName} & ${bride.fullName} on ${event.dateDisplay}.`,
+        url: window.location.href,
+      }).catch(() => {});
+    } else {
+      navigator.clipboard.writeText(window.location.href);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2500);
+    }
+  };
 
   const handleSwitchToWalima = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -54,7 +68,7 @@ export default function BaratPage() {
 
       <main className="relative z-10 w-full min-h-screen flex flex-col items-center pt-20 sm:pt-24 pb-16 px-3 sm:px-6 md:px-8">
         {/* CARD HERO SECTION MATCHING REFERENCE DESIGN */}
-        <div className="relative w-full max-w-4xl mx-auto rounded-2xl sm:rounded-3xl border-2 border-[#D6B56D]/80 bg-[#1a0408] text-[#FFF8EB] p-5 sm:p-10 md:p-14 overflow-hidden">
+        <div className="relative w-full max-w-4xl mx-auto rounded-2xl sm:rounded-3xl border-2 border-[#D6B56D]/80 bg-[#1a0408] text-[#FFF8EB] p-5 sm:p-10 md:p-14 overflow-hidden shadow-2xl">
           {/* Corner Flourishes */}
           <div className="absolute top-3 left-3 w-8 sm:w-12 h-8 sm:h-12 border-t-2 border-l-2 border-[#D6B56D]/80 rounded-tl-xl pointer-events-none" />
           <div className="absolute top-3 right-3 w-8 sm:w-12 h-8 sm:h-12 border-t-2 border-r-2 border-[#D6B56D]/80 rounded-tr-xl pointer-events-none" />
@@ -96,7 +110,7 @@ export default function BaratPage() {
             </p>
           </div>
 
-          {/* DEDICATED BARAT CEREMONY HIGHLIGHT BOX */}
+          {/* DEDICATED BARAT CEREMONY HIGHLIGHT BOX (DRESS CODE REMOVED) */}
           <div className="max-w-md mx-auto my-6 sm:my-8 rounded-2xl p-6 sm:p-8 border-2 border-[#D6B56D] bg-[#28060d] text-center relative overflow-hidden">
             <div className="flex items-center justify-center gap-3 mb-2">
               <BaratHorseIcon className="w-10 h-10 sm:w-12 sm:h-12 text-[#D6B56D]" />
@@ -110,30 +124,12 @@ export default function BaratPage() {
             <p className="font-serif text-sm sm:text-base text-[#D6B56D] tracking-wider mt-1 font-semibold">
               {event.timeDisplay}
             </p>
-            <div className="mt-3 px-4 py-1.5 rounded-full bg-[#D6B56D]/15 border border-[#D6B56D]/40 text-xs text-[#FFF8EB] inline-block font-sans">
-              Dress Code: {event.dressCode}
-            </div>
           </div>
 
-          {/* VENUE & FOOTER OF CARD */}
+          {/* CARD FOOTER (LOCATION REMOVED) */}
           <div className="text-center pt-2 sm:pt-4 space-y-2">
             <p className="font-serif text-sm sm:text-base text-[#e8d7b5] italic">
               Your presence will <span className="underline decoration-[#D6B56D] decoration-1 underline-offset-4">make our happiness complete</span>
-            </p>
-
-            <div className="flex items-center justify-center gap-3 pt-2">
-              <div className="w-8 sm:w-14 h-px bg-[#D6B56D]/60" />
-              <h3 className="font-serif text-xl sm:text-2xl text-[#ffe39f] italic">
-                {venueTitle}
-              </h3>
-              <div className="w-8 sm:w-14 h-px bg-[#D6B56D]/60" />
-            </div>
-
-            <p className="font-sans text-sm sm:text-base text-[#FFF8EB] font-medium tracking-wide">
-              {event.venue} — {event.hall}
-            </p>
-            <p className="font-sans text-xs sm:text-sm text-[#D6B56D]/80">
-              {event.address}, {event.city}, Pakistan
             </p>
 
             <RoyalOrnamentDivider className="my-3 text-[#D6B56D]" />
@@ -148,6 +144,18 @@ export default function BaratPage() {
           </div>
         </div>
 
+        {/* QUICK ACTION BAR */}
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-3 relative z-20">
+          <button
+            onClick={handleShare}
+            type="button"
+            className="px-5 py-2.5 rounded-full bg-[#20050b] border border-[#D6B56D]/60 text-xs uppercase font-sans font-semibold tracking-wider text-[#D6B56D] hover:bg-[#D6B56D] hover:text-[#1a0408] transition-colors flex items-center gap-2"
+          >
+            {copied ? <Check className="w-3.5 h-3.5 text-green-400" /> : <Share2 className="w-3.5 h-3.5 text-[#D6B56D]" />}
+            <span>{copied ? "Link Copied!" : "Share Invitation"}</span>
+          </button>
+        </div>
+
         {/* COUNTDOWN TO BARAT */}
         <div className="w-full max-w-4xl my-8">
           <WeddingCountdown
@@ -155,11 +163,6 @@ export default function BaratPage() {
             title="COUNTDOWN TO THE ROYAL BARAT"
             themeColor="#D6B56D"
           />
-        </div>
-
-        {/* VENUE & LOCATION MAP SECTION */}
-        <div className="w-full max-w-4xl my-6">
-          <VenueSection eventKey="barat" event={event} />
         </div>
 
         {/* SEAMLESS DIAGONAL SPLIT TRANSITION TO WALIMA PAGE */}
@@ -176,6 +179,16 @@ export default function BaratPage() {
           </button>
         </div>
       </main>
+
+      {/* FOOTER */}
+      <footer className="relative z-10 w-full py-8 px-4 text-center border-t border-[#D6B56D]/20 bg-black/60 text-xs text-[#D6B56D]/70 font-sans">
+        <p className="tracking-widest uppercase text-[11px] text-[#ffe4a0]">
+          {weddingConfig.monogram} • Royal Barat Ceremony
+        </p>
+        <p className="text-[10px] text-[#FFF8EB]/50 mt-1">
+          Your presence will make our happiness complete
+        </p>
+      </footer>
     </div>
   );
 }

@@ -70,7 +70,7 @@ export default function HomePage() {
         {/* QUICK ACTION BAR */}
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3 relative z-20">
           <a
-            href={barat.mapUrl}
+            href={walima.mapUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="px-5 py-2.5 rounded-full bg-[#1e0409] border border-[#D6B56D]/60 text-xs uppercase font-sans font-semibold tracking-wider text-[#D6B56D] hover:bg-[#D6B56D] hover:text-[#180307] transition-colors flex items-center gap-2"
@@ -111,7 +111,7 @@ export default function HomePage() {
                 Full Barat Ceremony Invitation
               </h3>
               <p className="text-xs text-[#e8d7b5]/80 font-sans mt-0.5">
-                {barat.dateDisplay} • {barat.venue}
+                {barat.dateDisplay} • {barat.timeDisplay}
               </p>
             </div>
             <ArrowRight className="w-5 h-5 text-[#D6B56D] group-hover:translate-x-1.5 transition-transform" />

@@ -14,14 +14,29 @@ import {
 import { WeddingCountdown } from "@/components/countdown/WeddingCountdown";
 import { VenueSection } from "@/components/venue/VenueSection";
 import { FloatingPetals } from "@/components/decorations/MughalOrnaments";
+import { MapPin, Share2, Check, ArrowRight } from "lucide-react";
 import { useDiagonalTransition } from "@/components/transitions/DiagonalSplitTransition";
-import { ArrowRight } from "lucide-react";
 
 export default function WalimaPage() {
   const [isUnlocked, setIsUnlocked] = useState(false);
+  const [copied, setCopied] = useState(false);
   const event = weddingConfig.events.walima;
   const { bride, groom, venueTitle, awaitingPresenceText } = weddingConfig;
   const { navigateWithDiagonalSplit, prefetchPage } = useDiagonalTransition();
+
+  const handleShare = () => {
+    if (navigator.share) {
+      navigator.share({
+        title: `Walima Reception of ${groom.name} & ${bride.name}`,
+        text: `You are cordially invited to celebrate the Royal Walima Reception of ${groom.fullName} & ${bride.fullName} at ${event.venue}.`,
+        url: window.location.href,
+      }).catch(() => {});
+    } else {
+      navigator.clipboard.writeText(window.location.href);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2500);
+    }
+  };
 
   const handleSwitchToBarat = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -30,7 +45,7 @@ export default function WalimaPage() {
 
   return (
     <div className="relative w-full min-h-screen bg-[#02100c] text-[#FFF8EB] flex flex-col font-sans overflow-x-hidden">
-      {/* 1. ROYAL UNLOCKING GATE EFFECT SPECIFIC TO WALIMA */}
+      {/* 1. ROYAL UNLOCKING GATE SPECIFIC TO WALIMA */}
       <RoyalLockGate
         isUnlocked={isUnlocked}
         onUnlock={() => setIsUnlocked(true)}
@@ -53,8 +68,8 @@ export default function WalimaPage() {
       <FloatingPetals count={10} />
 
       <main className="relative z-10 w-full min-h-screen flex flex-col items-center pt-20 sm:pt-24 pb-16 px-3 sm:px-6 md:px-8">
-        {/* CARD HERO SECTION MATCHING REFERENCE DESIGN IN ROYAL EMERALD THEME */}
-        <div className="relative w-full max-w-4xl mx-auto rounded-2xl sm:rounded-3xl border-2 border-[#D6B56D]/80 bg-[#041a13] text-[#FFF8EB] p-5 sm:p-10 md:p-14 overflow-hidden">
+        {/* CARD HERO SECTION IN ROYAL EMERALD THEME */}
+        <div className="relative w-full max-w-4xl mx-auto rounded-2xl sm:rounded-3xl border-2 border-[#D6B56D]/80 bg-[#041a13] text-[#FFF8EB] p-5 sm:p-10 md:p-14 overflow-hidden shadow-2xl">
           {/* Corner Flourishes */}
           <div className="absolute top-3 left-3 w-8 sm:w-12 h-8 sm:h-12 border-t-2 border-l-2 border-[#D6B56D]/80 rounded-tl-xl pointer-events-none" />
           <div className="absolute top-3 right-3 w-8 sm:w-12 h-8 sm:h-12 border-t-2 border-r-2 border-[#D6B56D]/80 rounded-tr-xl pointer-events-none" />
@@ -110,9 +125,6 @@ export default function WalimaPage() {
             <p className="font-serif text-sm sm:text-base text-[#D6B56D] tracking-wider mt-1 font-semibold">
               {event.timeDisplay}
             </p>
-            <div className="mt-3 px-4 py-1.5 rounded-full bg-[#D6B56D]/15 border border-[#D6B56D]/40 text-xs text-[#FFF8EB] inline-block font-sans">
-              Dress Code: {event.dressCode}
-            </div>
           </div>
 
           {/* VENUE & FOOTER OF CARD */}
@@ -130,7 +142,7 @@ export default function WalimaPage() {
             </div>
 
             <p className="font-sans text-sm sm:text-base text-[#FFF8EB] font-medium tracking-wide">
-              {event.venue} — {event.hall}
+              {event.venue}
             </p>
             <p className="font-sans text-xs sm:text-sm text-[#D6B56D]/80">
               {event.address}, {event.city}, Pakistan
@@ -148,6 +160,28 @@ export default function WalimaPage() {
           </div>
         </div>
 
+        {/* QUICK ACTION BAR */}
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-3 relative z-20">
+          <a
+            href={event.mapUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="px-5 py-2.5 rounded-full bg-[#05261d] border border-[#D6B56D]/60 text-xs uppercase font-sans font-semibold tracking-wider text-[#D6B56D] hover:bg-[#D6B56D] hover:text-[#041a14] transition-colors flex items-center gap-2"
+          >
+            <MapPin className="w-3.5 h-3.5" />
+            <span>Open Google Maps</span>
+          </a>
+        
+          <button
+            onClick={handleShare}
+            type="button"
+            className="px-5 py-2.5 rounded-full bg-[#05261d] border border-[#D6B56D]/60 text-xs uppercase font-sans font-semibold tracking-wider text-[#D6B56D] hover:bg-[#D6B56D] hover:text-[#041a14] transition-colors flex items-center gap-2"
+          >
+            {copied ? <Check className="w-3.5 h-3.5 text-green-400" /> : <Share2 className="w-3.5 h-3.5" />}
+            <span>{copied ? "Link Copied!" : "Share Invitation"}</span>
+          </button>
+        </div>
+
         {/* COUNTDOWN TO WALIMA */}
         <div className="w-full max-w-4xl my-8">
           <WeddingCountdown
@@ -158,7 +192,7 @@ export default function WalimaPage() {
         </div>
 
         {/* VENUE & LOCATION MAP SECTION */}
-        <div className="w-full max-w-4xl my-6">
+        <div id="venue" className="w-full max-w-4xl my-6">
           <VenueSection eventKey="walima" event={event} />
         </div>
 
@@ -176,6 +210,16 @@ export default function WalimaPage() {
           </button>
         </div>
       </main>
+
+      {/* FOOTER */}
+      <footer className="relative z-10 w-full py-8 px-4 text-center border-t border-[#D6B56D]/20 bg-black/60 text-xs text-[#D6B56D]/70 font-sans">
+        <p className="tracking-widest uppercase text-[11px] text-[#ffe4a0]">
+          {weddingConfig.monogram} • Royal Walima Reception
+        </p>
+        <p className="text-[10px] text-[#FFF8EB]/50 mt-1">
+          {event.venue}, {event.city}, Pakistan
+        </p>
+      </footer>
     </div>
   );
 }

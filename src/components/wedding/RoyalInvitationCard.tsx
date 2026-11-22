@@ -96,7 +96,7 @@ export function RoyalInvitationCard({ activeTab = "all" }: RoyalInvitationCardPr
             {events.barat.dateDisplay}
           </p>
           <p className="font-serif text-xs sm:text-sm text-[#D6B56D] tracking-wider mt-0.5 font-medium">
-            {events.barat.timeDisplay}
+           Departure at {events.barat.timeDisplay}
           </p>
 
           <span className="mt-4 px-4 py-1.5 rounded-full bg-[#D6B56D]/20 border border-[#D6B56D]/50 text-[10px] sm:text-xs uppercase font-sans tracking-widest text-[#FFF8EB] group-hover:bg-[#D6B56D] group-hover:text-[#1f040a] transition-all">

@@ -83,7 +83,7 @@ export default function HomePage() {
                 Full Barat Ceremony Invitation
               </h3>
               <p className="text-xs text-[#e8d7b5]/80 font-sans mt-0.5">
-                {barat.dateDisplay} • {barat.timeDisplay}
+                {barat.dateDisplay} • {barat.timeDisplay} (Departure)
               </p>
             </div>
             <ArrowRight className="w-5 h-5 text-[#D6B56D] group-hover:translate-x-1.5 transition-transform" />

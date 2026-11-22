@@ -25,6 +25,11 @@ export interface EventDetails {
   };
 }
 
+export interface ReceptionContact {
+  name: string;
+  phone: string;
+}
+
 export interface WeddingConfig {
   bismillah: string;
   bismillahTranslation: string;
@@ -43,6 +48,11 @@ export interface WeddingConfig {
   venueName: string;
   venueAddress: string;
   awaitingPresenceText: string;
+  reception?: {
+    title: string;
+    subtitle?: string;
+    contacts: ReceptionContact[];
+  };
   events: {
     barat: EventDetails;
     walima: EventDetails;
@@ -67,16 +77,30 @@ export const weddingConfig: WeddingConfig = {
   venueName: "Aljannat palace event complex",
   venueAddress: "Lahore - Kasur Road",
   awaitingPresenceText: "Awaiting your gracious presence",
+  reception: {
+    title: "Reception & Inquiries",
+    subtitle: "Warmly awaiting to welcome you. For any assistance or directions, please contact:",
+    contacts: [
+      {
+        name: "Mr Taha Ilyas",
+        phone: "+92 310 0044766",
+      },
+      {
+        name: "Mr Maaz",
+        phone: "+92 300 3331946",
+      },
+    ],
+  },
   events: {
     barat: {
       title: "Barat",
       subTitle: "Royal Barat Procession & Rukhsati",
       tagline: "Your presence will make our happiness complete",
-      date: "2026-12-12T12:00:00+05:00",
+      date: "2026-12-12T11:00:00+05:00",
       dateDisplay: "Saturday, 12th December 2026",
       hijriDate: "3rd Jumada al-Thani 1448 AH",
-      time: "12:00",
-      timeDisplay: "12:00 PM to 4:00 PM",
+      time: "11:00",
+      timeDisplay: "11:00 AM",
       day: "Saturday",
       venue: "",
       hall: "",

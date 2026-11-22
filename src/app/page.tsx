@@ -6,6 +6,7 @@ import Link from "next/link";
 import { weddingConfig } from "@/config/wedding";
 import { RoyalLockGate } from "@/components/hero/RoyalLockGate";
 import { RoyalInvitationCard } from "@/components/wedding/RoyalInvitationCard";
+import { ReceptionSection } from "@/components/wedding/ReceptionSection";
 import { FloatingPetals } from "@/components/decorations/MughalOrnaments";
 import { MapPin, CalendarPlus, ArrowRight, Share2, Check } from "lucide-react";
 import { downloadCalendarEvent } from "@/lib/calendar";
@@ -67,36 +68,7 @@ export default function HomePage() {
           <RoyalInvitationCard />
         </div>
 
-        {/* QUICK ACTION BAR */}
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-3 relative z-20">
-          <a
-            href={walima.mapUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="px-5 py-2.5 rounded-full bg-[#1e0409] border border-[#D6B56D]/60 text-xs uppercase font-sans font-semibold tracking-wider text-[#D6B56D] hover:bg-[#D6B56D] hover:text-[#180307] transition-colors flex items-center gap-2"
-          >
-            <MapPin className="w-3.5 h-3.5" />
-            <span>Open Google Maps</span>
-          </a>
-
-          <button
-            onClick={() => downloadCalendarEvent("barat")}
-            type="button"
-            className="px-5 py-2.5 rounded-full bg-[#1e0409] border border-[#D6B56D]/60 text-xs uppercase font-sans font-semibold tracking-wider text-[#D6B56D] hover:bg-[#D6B56D] hover:text-[#180307] transition-colors flex items-center gap-2"
-          >
-            <CalendarPlus className="w-3.5 h-3.5" />
-            <span>Save Dates to Calendar</span>
-          </button>
-
-          <button
-            onClick={handleShare}
-            type="button"
-            className="px-5 py-2.5 rounded-full bg-[#1e0409] border border-[#D6B56D]/60 text-xs uppercase font-sans font-semibold tracking-wider text-[#D6B56D] hover:bg-[#D6B56D] hover:text-[#180307] transition-colors flex items-center gap-2"
-          >
-            {copied ? <Check className="w-3.5 h-3.5 text-green-400" /> : <Share2 className="w-3.5 h-3.5" />}
-            <span>{copied ? "Link Copied!" : "Share Invitation"}</span>
-          </button>
-        </div>
+        <ReceptionSection />
 
         <div className="w-full max-w-4xl mt-12 grid grid-cols-1 md:grid-cols-2 gap-4">
           <div

@@ -122,7 +122,7 @@ export default function BaratPage() {
               {event.dateDisplay}
             </p>
             <p className="font-serif text-sm sm:text-base text-[#D6B56D] tracking-wider mt-1 font-semibold">
-              {event.timeDisplay}
+             Departure  {event.timeDisplay}
             </p>
           </div>
 

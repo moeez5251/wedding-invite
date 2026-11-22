@@ -142,23 +142,6 @@ export function RoyalInvitationCard({ activeTab = "all" }: RoyalInvitationCardPr
         <p className="font-serif text-sm sm:text-base text-[#e8d7b5] italic">
           Your presence will <span className="underline decoration-[#D6B56D] decoration-1 underline-offset-4">make our happiness complete</span>
         </p>
-
-        {/* Venue Title */}
-        <div className="flex items-center justify-center gap-3 pt-2">
-          <div className="w-8 sm:w-14 h-px bg-[#D6B56D]/60" />
-          <h3 className="font-serif text-xl sm:text-2xl text-[#ffe39f] italic">
-            {venueTitle}
-          </h3>
-          <div className="w-8 sm:w-14 h-px bg-[#D6B56D]/60" />
-        </div>
-
-        <p className="font-sans text-sm sm:text-base text-[#FFF8EB] font-medium tracking-wide">
-          {venueName}
-        </p>
-        <p className="font-sans text-xs sm:text-sm text-[#D6B56D]/90">
-          {venueAddress}
-        </p>
-
         <RoyalOrnamentDivider className="my-3 text-[#D6B56D]" />
 
         <p className="font-serif text-base sm:text-xl text-[#ffe39f] italic tracking-wider">

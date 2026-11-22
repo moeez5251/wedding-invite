@@ -14,13 +14,27 @@
 
   html {
     font-family: var(--font-poppins), system-ui, -apple-system, sans-serif;
+    scroll-behavior: auto !important;
   }
 
   body {
     background-color: var(--ivory);
     color: #1d1c16;
-    overflow-x: hidden;
+    overflow-x: clip;
     font-family: var(--font-poppins), system-ui, -apple-system, sans-serif;
+  }
+
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
   }
 
   .font-serif {

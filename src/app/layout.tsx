@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Playfair_Display, Cormorant_Garamond, Poppins } from "next/font/google";
 import { GlobalNavbar } from "@/components/navigation/GlobalNavbar";
 import { PageTransitionProvider } from "@/components/transitions/DiagonalSplitTransition";
+import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvider";
 import "./globals.css";
 
 const playfair = Playfair_Display({
@@ -93,14 +94,15 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      data-scroll-behavior="smooth"
       className={`${playfair.variable} ${cormorant.variable} ${poppins.variable} antialiased`}
     >
       <body className="min-h-screen flex flex-col font-sans selection:bg-[#D6B56D]/30 selection:text-[#123D32]">
-        <PageTransitionProvider>
-          <GlobalNavbar />
-          <main className="flex-1 w-full">{children}</main>
-        </PageTransitionProvider>
+        <SmoothScrollProvider>
+          <PageTransitionProvider>
+            <GlobalNavbar />
+            <main className="flex-1 w-full">{children}</main>
+          </PageTransitionProvider>
+        </SmoothScrollProvider>
       </body>
     </html>
   );

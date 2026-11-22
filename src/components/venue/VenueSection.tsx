@@ -18,14 +18,11 @@ export function VenueSection({ eventKey, event }: VenueSectionProps) {
   return (
     <section className={`w-full py-16 px-4 sm:px-6 md:px-8 ${themeBg} relative overflow-hidden`}>
       <div className="max-w-4xl mx-auto">
-        <div className="text-center mb-10">
-          <span className={`inline-block text-[11px] font-sans font-semibold uppercase tracking-[0.25em] px-4 py-1 rounded-full ${tagBg} mb-3 shadow-sm`}>
-            Event Destination &amp; Schedule
-          </span>
-          <h2 className="font-serif text-3xl sm:text-4xl text-[#123D32] tracking-wide">
+        <div className="text-center ">
+          <h2 className="font-serif text-3xl sm:text-4xl text-[#21977a] tracking-wide">
             Venue &amp; Location
           </h2>
-          <p className="font-serif italic text-[#745B1C] text-base mt-2">
+          <p className="font-serif italic text-[#d49e14] text-base mt-2">
             We eagerly anticipate welcoming you with warm hospitality and celebration
           </p>
           <JaliDivider />

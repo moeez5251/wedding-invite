@@ -24,6 +24,12 @@ export interface EventDetails {
   };
 }
 
+export interface ReceptionContact {
+  name: string;
+  relation?: string;
+  phone: string;
+}
+
 export interface WeddingConfig {
   bismillah: string;
   bismillahTranslation: string;
@@ -42,6 +48,11 @@ export interface WeddingConfig {
   venueName: string;
   venueAddress: string;
   awaitingPresenceText: string;
+  reception?: {
+    title: string;
+    subtitle?: string;
+    contacts: ReceptionContact[];
+  };
   events: {
     walima: EventDetails;
   };
@@ -65,6 +76,20 @@ export const weddingConfig: WeddingConfig = {
   venueName: "Aljannat palace event complex",
   venueAddress: "Lahore - Kasur Road",
   awaitingPresenceText: "Awaiting your gracious presence",
+  reception: {
+    title: "Reception & Inquiries",
+    subtitle: "Warmly awaiting to welcome you. For any assistance or directions, please contact:",
+    contacts: [
+      {
+        name: "Mr Taha Ilyas",
+        phone: "+92 310 0044766",
+      },
+      {
+        name: "Mr Maaz",
+        phone: "+92 300 3331946",
+      },
+    ],
+  },
   events: {
     walima: {
       title: "Walima",

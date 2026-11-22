@@ -13,6 +13,7 @@ import {
 } from "@/components/decorations/RoyalCardElements";
 import { WeddingCountdown } from "@/components/countdown/WeddingCountdown";
 import { VenueSection } from "@/components/venue/VenueSection";
+import { ReceptionSection } from "@/components/wedding/ReceptionSection";
 import { FloatingPetals } from "@/components/decorations/MughalOrnaments";
 import { MapPin, CalendarPlus, Share2, Check } from "lucide-react";
 import { downloadCalendarEvent } from "@/lib/calendar";
@@ -27,7 +28,7 @@ export default function WalimaHomePage() {
     if (navigator.share) {
       navigator.share({
         title: "Walima Reception of Talha & Shaha",
-        text: "You are cordially invited to celebrate the Royal Walima Reception of Talha Ilyas & Shaha Hamid at Pearl Continental Hotel Lahore.",
+        text: `You are cordially invited to celebrate the Royal Walima Reception of ${groom.fullName} & ${bride.fullName} at ${event.venue}.`,
         url: window.location.href,
       }).catch(() => {});
     } else {
@@ -186,6 +187,9 @@ export default function WalimaHomePage() {
           />
         </div>
 
+        {/* RECEPTION & INQUIRIES SECTION */}
+        <ReceptionSection theme="emerald" />
+
         {/* VENUE & LOCATION MAP SECTION */}
         <div id="venue" className="w-full max-w-4xl my-6">
           <VenueSection eventKey="walima" event={event} />
@@ -198,7 +202,7 @@ export default function WalimaHomePage() {
           {weddingConfig.monogram} • Royal Walima Reception
         </p>
         <p className="text-[10px] text-[#FFF8EB]/50 mt-1">
-          Pearl Continental Hotel Lahore, Pakistan
+          {event.venue}, {event.city}, Pakistan
         </p>
       </footer>
     </div>

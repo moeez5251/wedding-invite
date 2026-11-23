@@ -52,7 +52,7 @@ export function CoupleShowcase({ eventKey }: CoupleShowcaseProps) {
               The Dulhan
             </span>
             <h3 className="font-serif text-xl sm:text-3xl text-[#123D32] font-bold mt-0.5 sm:mt-1">
-              Ayesha Khan
+              Shaha Khan
             </h3>
             <p className="text-[11px] sm:text-xs text-[#717975] mt-0.5 sm:mt-1 font-sans">
               Daughter of Mr. &amp; Mrs. Tariq Khan
@@ -83,7 +83,7 @@ export function CoupleShowcase({ eventKey }: CoupleShowcaseProps) {
               The Dulha
             </span>
             <h3 className="font-serif text-xl sm:text-3xl text-[#123D32] font-bold mt-0.5 sm:mt-1">
-              Muhammad Ahmed
+              Talha
             </h3>
             <p className="text-[11px] sm:text-xs text-[#717975] mt-0.5 sm:mt-1 font-sans">
               Son of Mr. &amp; Mrs. Salman Ahmed

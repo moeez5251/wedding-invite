@@ -17,8 +17,8 @@ interface TransitionContextType {
 }
 
 const TransitionContext = createContext<TransitionContextType>({
-  navigateWithDiagonalSplit: () => {},
-  prefetchPage: () => {},
+  navigateWithDiagonalSplit: () => { },
+  prefetchPage: () => { },
   isTransitioning: false,
 });
 
@@ -421,7 +421,7 @@ function setupDesktopTransition(
     else { lbl.style.bottom = "22%"; lbl.style.right = "18%"; }
     const lt = document.createElement("p");
     Object.assign(lt.style, { fontFamily: "var(--font-playfair), Georgia, serif", fontStyle: "italic", fontSize: "26px", color: goldLight, letterSpacing: "3px", margin: "0" });
-    lt.textContent = corner === "tl" ? targetLabelText : "Ayesha & Muhammad";
+    lt.textContent = corner === "tl" ? targetLabelText : "Shaha & Muhammad";
     lbl.appendChild(lt);
     const ll = document.createElement("div");
     Object.assign(ll.style, { width: "64px", height: "1px", background: gold, margin: "6px auto 0", opacity: "0.5" });
@@ -581,7 +581,7 @@ export function PageTransitionProvider({ children }: { children: ReactNode }) {
     try {
       router.prefetch("/");
       router.prefetch("/walima");
-    } catch {}
+    } catch { }
 
     if (typeof window !== "undefined") {
       const bgImages = [
@@ -599,7 +599,7 @@ export function PageTransitionProvider({ children }: { children: ReactNode }) {
     (url: string) => {
       try {
         router.prefetch(url);
-      } catch {}
+      } catch { }
     },
     [router],
   );
@@ -657,7 +657,7 @@ export function PageTransitionProvider({ children }: { children: ReactNode }) {
       // Immediately prefetch target route
       try {
         router.prefetch(targetUrl);
-      } catch {}
+      } catch { }
 
       const isMobile = window.innerWidth < 640;
       const isWalima = targetUrl.includes("walima");

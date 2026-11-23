@@ -22,8 +22,8 @@ export default function HomePage() {
   const handleShare = () => {
     if (navigator.share) {
       navigator.share({
-        title: "Wedding of Ayesha & Muhammad",
-        text: "You are cordially invited to celebrate the Barat & Walima of Ayesha & Muhammad in Lahore.",
+        title: "Wedding of Talha & Shaha",
+        text: "You are cordially invited to celebrate the Barat & Walima of Talha & Shaha in Lahore.",
         url: window.location.href,
       }).catch(() => { });
     } else {

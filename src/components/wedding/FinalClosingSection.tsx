@@ -36,7 +36,7 @@ export function FinalClosingSection({ currentEvent }: FinalClosingProps) {
               : "YOUR PRESENCE IS OUR GREATEST BLESSING"}
           </h2>
           <p className="font-cormorant italic text-xl sm:text-2xl text-[#701E32] max-w-xl mx-auto">
-            Ayesha &amp; Muhammad
+            Shaha &amp; Muhammad
           </p>
 
           <JaliDivider />

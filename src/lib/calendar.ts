@@ -16,11 +16,11 @@ export function generateICS(eventKey: "barat" | "walima"): string {
   const icsLines = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//Ayesha & Muhammad Wedding//EN",
+    "PRODID:-//Shaha & Muhammad Wedding//EN",
     "CALSCALE:GREGORIAN",
     "METHOD:PUBLISH",
     "BEGIN:VEVENT",
-    `UID:${eventKey}-wedding-${Date.now()}@ayesha-ahmed.com`,
+    `UID:${eventKey}-wedding-${Date.now()}@Shaha-ahmed.com`,
     `DTSTAMP:${formatICSDate(new Date())}`,
     `DTSTART:${formatICSDate(startTime)}`,
     `DTEND:${formatICSDate(endTime)}`,
@@ -41,7 +41,7 @@ export function downloadCalendarEvent(eventKey: "barat" | "walima") {
   const url = window.URL.createObjectURL(blob);
   const link = document.createElement("a");
   link.href = url;
-  link.setAttribute("download", `${eventKey}-ayesha-and-muhammad.ics`);
+  link.setAttribute("download", `${eventKey}-Shaha-and-muhammad.ics`);
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);

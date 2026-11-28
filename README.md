@@ -1,36 +1,89 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Talha & Shaha — Royal Pakistani Wedding Invitation (Walima)
+
+An interactive, luxury digital wedding invitation built with **Next.js 16**, **React 19**, **Tailwind CSS v4**, **Motion**, and **Lenis** smooth scrolling for the Walima celebration of **Talha Ilyas & Shaha Hamid**.
+
+## Event Overview
+
+- **Event:** Walima — *An Evening of Love & Royal Reception*
+- **Date:** Sunday, 13th December 2026 (4th Jumada al-Thani 1448 AH)
+- **Time:** 6:00 PM
+- **Venue:** Aljannat palace event complex, Lahore - Kasur Road, Lahore, Pakistan
+- **Reception & Inquiries:**
+  - **Mr Taha Ilyas:** `+92 310 0044766`
+  - **Mr Maaz:** `+92 300 3331946`
+
+## Key Features
+
+- **Royal Lock Gate (`/`):** Interactive sealed invitation experience that unlocks into the full celebration showcase.
+- **Dedicated Walima Page (`/walima`):** Complete event details, Mughal-inspired ornaments, and royal emerald/champagne theming.
+- **Live Wedding Countdown:** Real-time countdown timer to the ceremony.
+- **Venue & Directions:** Embedded venue details with direct Google Maps links.
+- **Reception & Inquiries:** Quick-access Call and WhatsApp actions for guest assistance.
+- **RSVP & Celebration Effects:** Interactive RSVP section with `canvas-confetti` celebrations.
+- **Buttery Smooth Scrolling:** Powered by `lenis` (`ReactLenis`) with exponential momentum easing and diagonal split page transitions.
+
+## Tech Stack
+
+- **Framework:** [Next.js 16.4.5](https://nextjs.org) (App Router + Turbopack)
+- **UI Library:** React 19.3.0 & TypeScript 5
+- **Styling:** Tailwind CSS v4 (`@tailwindcss/turbopack`)
+- **Animations & Smooth Scroll:** `motion`, `lenis`, `canvas-confetti`
+- **Icons & Utilities:** `lucide-react`, `html2canvas`
+
+## Project Structure
+
+```text
+src/
+├── app/
+│   ├── walima/                # Dedicated Walima event route
+│   ├── globals.css            # Theme tokens, typography, and Lenis CSS rules
+│   ├── layout.tsx             # Root layout, Google Fonts, OG metadata, SmoothScrollProvider
+│   └── page.tsx               # Home page with Royal Lock Gate & sections
+├── components/
+│   ├── countdown/             # WeddingCountdown
+│   ├── decorations/           # MughalOrnaments, RoyalCardElements
+│   ├── hero/                  # EventHero, RoyalLockGate
+│   ├── navigation/            # GlobalNavbar
+│   ├── providers/             # SmoothScrollProvider (Lenis)
+│   ├── rsvp/                  # RSVPSection
+│   ├── transitions/           # DiagonalSplitTransition
+│   ├── venue/                 # VenueSection
+│   └── wedding/               # CoupleShowcase, ReceptionSection, FinalClosingSection
+└── config/
+    └── wedding.ts             # Centralized event, venue, and contact configuration
+```
 
 ## Getting Started
 
-First, run the development server:
+1. **Install dependencies:**
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+   ```bash
+   npm install
+   ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. **Run the development server:**
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+   ```bash
+   npm run dev
+   ```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+   Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-## Learn More
+3. **Build for production:**
 
-To learn more about Next.js, take a look at the following resources:
+   ```bash
+   npm run build
+   npm run start
+   ```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+4. **Lint the codebase:**
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+   ```bash
+   npm run lint
+   ```
 
-## Deploy on Vercel
+## Configuration
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+All event dates, venue details, reception contacts, and theme colors are centralized in [`src/config/wedding.ts`](src/config/wedding.ts). Open Graph images are served from `public/images/og/`.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+> **Note:** The `master` branch contains the full multi-event invitation (`/`, `/barat`, and `/walima`), while this `walima` branch is tailored specifically for the Walima reception.

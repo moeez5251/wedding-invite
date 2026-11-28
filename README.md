@@ -1,26 +1,16 @@
-# Talha & Shaha — Royal Pakistani Wedding Invitation (Walima)
+# Royal Pakistani Wedding Invitation (Walima)
 
-An interactive, luxury digital wedding invitation built with **Next.js 16**, **React 19**, **Tailwind CSS v4**, **Motion**, and **Lenis** smooth scrolling for the Walima celebration of **Talha Ilyas & Shaha Hamid**.
-
-## Event Overview
-
-- **Event:** Walima — *An Evening of Love & Royal Reception*
-- **Date:** Sunday, 13th December 2026 (4th Jumada al-Thani 1448 AH)
-- **Time:** 6:00 PM
-- **Venue:** Aljannat palace event complex, Lahore - Kasur Road, Lahore, Pakistan
-- **Reception & Inquiries:**
-  - **Mr Taha Ilyas:** `+92 310 0044766`
-  - **Mr Maaz:** `+92 300 3331946`
+An interactive, luxury digital wedding invitation template built with **Next.js 16**, **React 19**, **Tailwind CSS v4**, **Motion**, and **Lenis** smooth scrolling.
 
 ## Key Features
 
 - **Royal Lock Gate (`/`):** Interactive sealed invitation experience that unlocks into the full celebration showcase.
 - **Dedicated Walima Page (`/walima`):** Complete event details, Mughal-inspired ornaments, and royal emerald/champagne theming.
 - **Live Wedding Countdown:** Real-time countdown timer to the ceremony.
-- **Venue & Directions:** Embedded venue details with direct Google Maps links.
-- **Reception & Inquiries:** Quick-access Call and WhatsApp actions for guest assistance.
+- **Venue & Directions:** Configurable venue details with direct Google Maps links.
+- **Reception & Inquiries:** Configurable guest assistance section with quick-access Call and WhatsApp actions.
 - **RSVP & Celebration Effects:** Interactive RSVP section with `canvas-confetti` celebrations.
-- **Buttery Smooth Scrolling:** Powered by `lenis` (`ReactLenis`) with exponential momentum easing and diagonal split page transitions.
+- **Smooth Scrolling:** Powered by `lenis` (`ReactLenis`) with exponential momentum easing and diagonal split page transitions.
 
 ## Tech Stack
 
@@ -86,4 +76,4 @@ src/
 
 All event dates, venue details, reception contacts, and theme colors are centralized in [`src/config/wedding.ts`](src/config/wedding.ts). Open Graph images are served from `public/images/og/`.
 
-> **Note:** The `master` branch contains the full multi-event invitation (`/`, `/barat`, and `/walima`), while this `walima` branch is tailored specifically for the Walima reception.
+> **Branches:** The `master` branch contains the multi-event invitation (`/`, `/barat`, `/walima`), while this `walima` branch is tailored specifically for the Walima reception.

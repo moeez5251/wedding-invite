@@ -1,25 +1,16 @@
-# Talha & Shaha — Royal Pakistani Wedding Invitation (Barat & Walima)
+# Royal Pakistani Wedding Invitation (Barat & Walima)
 
-An interactive, luxury digital wedding invitation built with **Next.js 16**, **React 19**, **Tailwind CSS v4**, **Motion**, and **Lenis** smooth scrolling for the wedding celebrations of **Talha Ilyas & Shaha Hamid**.
-
-## Events Overview
-
-- **Barat:** Saturday, 12th December 2026 — *Royal Barat Procession & Rukhsati* (12:00 PM to 4:00 PM)
-- **Walima:** Sunday, 13th December 2026 (4th Jumada al-Thani 1448 AH) at **6:00 PM** — *An Evening of Love & Royal Reception*
-  - **Venue:** Aljannat palace event complex, Lahore - Kasur Road, Lahore, Pakistan
-- **Reception & Inquiries:**
-  - **Mr Taha Ilyas:** `+92 310 0044766`
-  - **Mr Maaz:** `+92 300 3331946`
+An interactive, luxury digital wedding invitation template built with **Next.js 16**, **React 19**, **Tailwind CSS v4**, **Motion**, and **Lenis** smooth scrolling.
 
 ## Key Features
 
-- **Royal Lock Gate (`/`):** Interactive sealed invitation experience that unlocks into the couple showcase, countdown, venue, reception contacts, and event cards.
+- **Royal Lock Gate (`/`):** Interactive sealed invitation experience that unlocks into the couple showcase, countdown, venue details, reception contacts, and event cards.
 - **Dedicated Event Pages (`/barat` & `/walima`):** Individual event pages with custom layouts, Mughal-inspired ornaments, and event-specific Open Graph metadata.
 - **Live Wedding Countdown:** Real-time countdown timer to the celebrations.
-- **Venue & Directions:** Venue details with direct Google Maps links for the Walima reception.
-- **Reception & Inquiries:** Quick-access Call and WhatsApp actions for guest assistance.
+- **Venue & Directions:** Venue details with direct Google Maps integration.
+- **Reception & Inquiries:** Configurable guest assistance section with quick-access Call and WhatsApp actions.
 - **RSVP & Celebration Effects:** Interactive RSVP section with `canvas-confetti` celebrations.
-- **Buttery Smooth Scrolling:** Powered by `lenis` (`ReactLenis`) with exponential momentum easing and diagonal split page transitions.
+- **Smooth Scrolling:** Powered by `lenis` (`ReactLenis`) with exponential momentum easing and diagonal split page transitions.
 
 ## Tech Stack
 
@@ -86,4 +77,4 @@ src/
 
 All event dates, venue details, reception contacts, and theme colors are centralized in [`src/config/wedding.ts`](src/config/wedding.ts). Open Graph images (`og-main.jpg`, `og-barat.jpg`, `og-walima.jpg`) are served from `public/images/og/`.
 
-> **Branches:** `master` includes the full multi-event invitation (`/`, `/barat`, `/walima`), while the `walima` branch is a dedicated Walima-only build.
+> **Branches:** `master` includes the multi-event invitation (`/`, `/barat`, `/walima`), while the `walima` branch is a dedicated Walima-only build.
